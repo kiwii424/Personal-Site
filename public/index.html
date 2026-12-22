@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="intro.css" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-/* Meredith Huang — Personal Site
+/* Meredith Huang: personal site
    Editorial / literary magazine aesthetic.
    Serif type pairing; warm paper / deep ink; terracotta accent.
 */
@@ -21,7 +21,7 @@
   --font-body: "Noto Sans TC", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Core palette — riso light */
+  /* Core palette: riso light */
   --paper: #F2EEE4;
   --paper-2: #F6F5F1;
   --ink: #171717;
@@ -1369,22 +1369,21 @@ window.SITE_DATA = {
   profile: {
     name: { zh: "黃淯琪 Meredith", en: "Meredith Huang" },
     role: {
-      zh: "NYCU 電機工程 · UIUC EE 交換",
-      en: "NYCU Electrical Engineering · UIUC EE Exchange"
+      zh: "陽明交大 電機工程 · UIUC 交換",
+      en: "NYCU Electronics and Electrical Engineering · UIUC Exchange"
     },
     tagline: {
       zh: "(I/E)NTP",
       en: "(I/E)NTP"
     },
     intro: {
-      zh: "電機系學生,目前在交大進行電腦視覺研究,聚焦於對抗式機器學習。曾於 UIUC 交換,累積 EDA 物理設計的競賽經驗與 GPU 平行化的實作經驗。預計申請美國研究所繼續深耕。",
-      en: "An EE student at NYCU, working on computer vision with a focus on adversarial machine learning. I spent Fall 2025 on exchange at UIUC, and have competition experience in EDA physical design plus hands-on GPU work. Applying to grad schools in the US next."
+      zh: "我做 EDA for AI 與軟硬體協同設計，目標是進 IC 設計公司的 AI 加速器團隊。參加 ICCAD 2025 CAD Contest 拿到全球第 8 名，寫過 FlashAttention 式的 CUDA attention kernel，也用 SystemVerilog 設計過 Transformer attention block。2026 年從陽明交大電機系畢業，2025 年秋天在 UIUC 交換。現在是交大 BASIC Lab 的研究助理，第一作者的 image immunization 論文正在 CVPR 2027 審稿中。正在申請美國研究所。",
+      en: "I work on EDA for AI and hardware/software co-design, and I want to join an AI accelerator team at an IC design company. I placed 8th worldwide in the ICCAD 2025 CAD Contest, wrote FlashAttention-style CUDA attention kernels, and designed a Transformer attention block in SystemVerilog. I finished my B.S. at NYCU in 2026, with a Fall 2025 exchange at UIUC. Now I'm a research assistant in NYCU's BASIC Lab, and my first-author paper on image immunization is under review at CVPR 2027. I'm applying to graduate programs in the US."
     },
     location: { zh: "台灣", en: "Taiwan" },
     contact: {
-      phone: "+886 925-317-261",
       email: "meredith.mh24@gmail.com",
-      languages: { zh: "中文(母語) · 英文 IELTS 7.5", en: "Mandarin (native) · English (IELTS 7.5)" }
+      languages: { zh: "中文（母語）· 英文 IELTS 7.5", en: "Mandarin (native) · English (IELTS 7.5)" }
     },
     socials: [
       { label: "Email",     href: "mailto:meredith.mh24@gmail.com" },
@@ -1399,26 +1398,26 @@ window.SITE_DATA = {
       school: { zh: "國立陽明交通大學", en: "National Yang Ming Chiao Tung University" },
       course: "nycu",
       degree: { zh: "電機工程學系 學士", en: "B.S. in Electronics and Electrical Engineering" },
-      time: { zh: "2022.09 – 2026.06", en: "Sep 2022 – Jun 2026" },
+      time: { zh: "2022.09 - 2026.06", en: "Sep 2022 - Jun 2026" },
       place: { zh: "新竹 · 台灣", en: "Hsinchu, Taiwan" }
     },
     {
       school: { zh: "伊利諾大學厄巴納-香檳分校", en: "University of Illinois Urbana-Champaign" },
       course: "uiuc",
-      degree: { zh: "電機工程 交換學生", en: "Exchange Student in Electrical Engineering" },
-      time: { zh: "2025.08 – 2025.12", en: "Aug 2025 – Dec 2025" },
-      place: { zh: "Illinois · 美國", en: "Illinois, USA" }
+      degree: { zh: "Grainger 工程學院 交換學生", en: "Exchange Student, Grainger College of Engineering" },
+      time: { zh: "2025.08 - 2025.12", en: "Aug 2025 - Dec 2025" },
+      place: { zh: "伊利諾州香檳 · 美國", en: "Champaign, IL, USA" }
     }
   ],
 
   publications: [
     {
-      title: "A Blind Spot in Image Immunization: Subject-Preserving Background Replacement Reveals a Hidden Vulnerability",
+      title: "A Blind Spot in Image Immunization: Beyond the Protected Subject",
       authors: "Meredith Huang, Ling Lo, Tzu-Ling Lin, Hong-Han Shuai",
-      venue: { zh: "審稿中 · AAAI 2027", en: "Under review · AAAI 2027" },
+      venue: { zh: "審稿中 · CVPR 2027", en: "Under review · CVPR 2027" },
       desc: {
-        zh: "提出 subject-preserving background replacement 作為 diffusion image immunization 中被忽視的威脅;設計不需 clean image 或防禦知識的 reference-free trajectory 與 attention objectives;評測六種防禦方法,並提出 background-aware immunization,將攻擊成功率從 96% 降至 10.5%。",
-        en: "Proposed subject-preserving background replacement as an overlooked threat to diffusion image immunization. Designed reference-free trajectory and attention objectives requiring no clean image or defense knowledge. Benchmarked six defenses; proposed background-aware immunization cutting attack success from 96% to 10.5%."
+        zh: "發現 7 種基於 diffusion 的 image immunization 防禦都有背景脈絡漏洞：只把背景換成黑色、主體像素完全不動，免疫成功率就下降超過 89%（降到 ≤4.1%）。用控制實驗把背景內容和擾動分開，找出 VAE encoder 中共用的 GroupNorm 統計量是兩者耦合的路徑（固定 GroupNorm 後，latent shift 平方的變異減少 36-50%）。提出 dynamic background optimization，搭配 paired latent regularization，在 64 種背景上最佳化；在 6 種防禦上找回 60-80% 的 LPIPS 下降，使用者研究中換背景後的編輯成功率從 69% 降到 30%（28 位受試者）。",
+        en: "Found a background-context vulnerability in 7 diffusion-based image immunization defenses: replacing only the background with black dropped immunization success rates by >89% (to ≤4.1%) while the subject pixels stayed unchanged. Controlled experiments that separate background content from perturbations identified shared GroupNorm statistics in the VAE encoder as the coupling pathway (fixing GroupNorm reduced squared latent-shift variation by 36-50%). Proposed dynamic background optimization with paired latent regularization over 64 varied backgrounds, which recovers 60-80% of the LPIPS drop across 6 defenses and cuts user-study edit success after replacement from 69% to 30% (28 participants)."
       },
       tags: ["Adversarial ML", "Diffusion", "Image Immunization"]
     }
@@ -1426,32 +1425,32 @@ window.SITE_DATA = {
 
   research: [
     {
-      lab: { zh: "Lab for Digital Twin based Optimization, Delta Research Center", en: "Lab for Digital Twin based Optimization, Delta Research Center" },
-      advisor: { zh: "研究實習生", en: "Research Intern" },
-      time: { zh: "2026.07 – 2026.08", en: "Jul 2026 – Aug 2026" },
+      lab: { zh: "Lab for Digital Twin-based Optimization, Delta Research Center（台達電子）", en: "Lab for Digital Twin-based Optimization, Delta Research Center, Delta Electronics" },
+      advisor: { zh: "研究實習生 · 主管：Dr. Ching-Hsun (Hank) Tseng", en: "Research Intern · Supervisor: Dr. Ching-Hsun (Hank) Tseng" },
+      time: { zh: "2026.07 - 2026.08", en: "Jul 2026 - Aug 2026" },
       desc: {
-        zh: "建構 end-to-end 單張影像 3D 資產生成 pipeline,評測 TRELLIS 與 Hunyuan3D;透過 guidance、LoRA、logo restoration、mesh decimation 與 texture refinement 修正產品特定缺陷;訓練 pairwise Bradley-Terry ranker 從 12 個候選中挑選最佳結果(VLM judges 被證實不可靠)。",
-        en: "Built an end-to-end single-image 3D asset generation pipeline; benchmarked TRELLIS and Hunyuan3D. Fixed product-specific defects via guidance, LoRA, logo restoration, mesh decimation, and texture refinement. Trained a pairwise Bradley-Terry ranker to select the best of 12 candidates; VLM judges proved unreliable."
+        zh: "建立 end-to-end 的 image-to-3D（GLB）digital twin pipeline，12 項產品的資產製作時間從數天縮短到數分鐘。用 LoRA 在類機櫃外型上 fine-tune Hunyuan3D，並在 denoising 時加入 universal guidance，抑制多餘的底座。3D 後處理用 normal-weighted QEM decimation（多邊形減少約 90%，相似度 0.99）、texture rebaking 與依規格書縮放，保留細部零件與尺寸；變形的 logo 用 OCR 2D-to-3D anchor matching 重新貼回。測過 zero-shot 與 fine-tuned 的 VLM 當評審，發現它們在幾何標準上不可靠，於是手動標註 200 組配對，訓練 Bradley-Terry neural ranker，從每項產品 12 個跨模型、跨 seed 的候選中選出最好的資產。",
+        en: "Built an end-to-end image-to-3D (GLB) digital-twin pipeline that cut asset creation from days to minutes across 12 products. Fine-tuned Hunyuan3D with LoRA on cabinet-like shapes and added universal guidance in denoising to suppress unwanted bases. Post-processing used normal-weighted QEM decimation (~90% fewer polygons, 0.99 similarity), texture rebaking, and spec-sheet scaling to keep fine parts and dimensions; distorted logos were reapplied with OCR 2D-to-3D anchor matching. Zero-shot and fine-tuned VLM judges turned out unreliable on geometric criteria, so I labeled 200 pairs by hand and trained a Bradley-Terry neural ranker that picks the best asset from 12 cross-model/seed candidates per product."
       },
       tags: ["3D Generation", "Diffusion", "LoRA", "Ranking"]
     },
     {
-      lab: { zh: "Big Data Analytics and Social Intelligent Computing Lab", en: "Big Data Analytics and Social Intelligent Computing Lab" },
-      advisor: { zh: "指導教授:帥宏翰", en: "Advisor: Prof. Hong-Han Shuai" },
-      time: { zh: "2026.02 – 至今", en: "Feb 2026 – Present" },
+      lab: { zh: "BASIC Lab（Big Data Analytics and Social Intelligent Computing Lab），陽明交大", en: "BASIC Lab (Big Data Analytics and Social Intelligent Computing Lab), NYCU" },
+      advisor: { zh: "研究助理 · 指導教授：帥宏翰", en: "Research Assistant · Advisor: Prof. Hong-Han Shuai" },
+      time: { zh: "2026.02 - 至今", en: "Feb 2026 - Present" },
       desc: {
-        zh: "研究對抗式機器學習方法應用於影像與影片的「免疫化(immunization)」,並評估其對 Stable Diffusion 編輯與 LoRA fine-tuning 攻擊的防禦能力。",
-        en: "Investigating adversarial machine learning methods for image and video immunization, focusing on evaluating defenses against Stable Diffusion editing and LoRA fine-tuning attacks."
+        zh: "研究 diffusion 影像編輯的 image immunization 防禦在什麼情況下會失效。第一作者論文正在 CVPR 2027 審稿中，內容見「論文發表」。",
+        en: "Studies when image immunization defenses against diffusion-based editing fail. First-author manuscript under review at CVPR 2027 (see Publications)."
       },
-      tags: ["Adversarial ML", "Image Immunization", "Stable Diffusion", "LoRA"]
+      tags: ["Adversarial ML", "Image Immunization", "Diffusion"]
     },
     {
       lab: { zh: "Mixed-Signal Electronic Design Automation Lab", en: "Mixed-Signal Electronic Design Automation Lab" },
-      advisor: { zh: "指導教授:劉建男", en: "Advisor: Prof. Chien-Nan Liu" },
-      time: { zh: "2024.09 – 2025.09", en: "Sep 2024 – Sep 2025" },
+      advisor: { zh: "指導教授：劉建男", en: "Advisor: Prof. Chien-Nan Jimmy Liu" },
+      time: { zh: "2024.09 - 2025.09", en: "Sep 2024 - Sep 2025" },
       desc: {
-        zh: "探索基於 ML 的綜合(synthesis)與 floorplanning 優化方法,聚焦在 EDA workflow 中的限制式優化與時序感知目標。",
-        en: "Explored ML-driven optimization methods for synthesis and floorplanning, with an emphasis on constrained optimization and timing-aware objectives in EDA workflows."
+        zh: "研究以 ML 做 synthesis 與 floorplanning 最佳化的方法，著重 EDA 流程中的限制式最佳化與時序感知目標。",
+        en: "Explored ML-driven optimization for synthesis and floorplanning, focusing on constrained optimization and timing-aware objectives in EDA flows."
       },
       tags: ["EDA", "ML for Synthesis", "Floorplanning", "Timing"]
     }
@@ -1470,20 +1469,20 @@ window.SITE_DATA = {
   },
 
   skills: {
-    programming: { label: { zh: "程式語言", en: "Programming" }, items: ["Python", "C++", "CUDA", "Golang", "Git", "Linux"] },
-    frameworks:  { label: { zh: "框架 / 工具", en: "Frameworks" }, items: ["PyTorch", "TensorFlow", "Scikit-Learn", "NumPy", "Diffusers", "LangChain", "FAISS", "sentence-transformers"] },
-    cloud:       { label: { zh: "雲端 / DevOps", en: "Cloud / DevOps" }, items: ["Azure", "Kubernetes (K8s)", "Docker", "Terraform"] },
-    fields:      { label: { zh: "領域", en: "Fields" }, items: ["Deep Learning", "Computer Vision", "Diffusion Models", "Adversarial ML", "3D Generation", "Generative AI", "GPU Optimization"] }
+    programming: { label: { zh: "程式語言", en: "Programming Languages" }, items: ["Python", "C/C++", "CUDA", "SystemVerilog/Verilog", "Golang"] },
+    eda:         { label: { zh: "系統與 EDA", en: "Systems & EDA" }, items: ["CUDA Kernel Optimization", "GPU Profiling (Nsight)", "STA", "OpenROAD", "OpenTimer", "PrimeTime", "HSPICE", "Calibre (DRC/LVS)"] },
+    ai:          { label: { zh: "AI 與視覺", en: "AI & Vision" }, items: ["Adversarial ML", "Diffusion Models", "3D Generation", "Vision-Language Models", "LoRA Fine-Tuning", "Deep Learning", "Computer Vision", "Generative AI"] },
+    tools:       { label: { zh: "框架與工具", en: "Frameworks & Tools" }, items: ["PyTorch", "Diffusers", "NumPy", "Docker", "Git", "Linux", "TensorFlow", "Scikit-Learn", "LangChain", "FAISS", "sentence-transformers", "Azure", "Kubernetes (K8s)", "Terraform"] }
   },
 
   competitions: [
     {
-      title: "ICCAD 2025 CAD Contest — Problem C (NVIDIA)",
-      time: { zh: "2025.01 – 2025.09", en: "Jan 2025 – Sep 2025" },
-      award: { zh: "全球第 8 名 · Honorable Mention", en: "Ranked 8th worldwide · Honorable Mention" },
+      title: "ICCAD 2025 CAD Contest Problem C: Incremental Placement Optimization (NVIDIA)",
+      time: { zh: "2025.01 - 2025.10", en: "Jan 2025 - Oct 2025" },
+      award: { zh: "全球第 8 名", en: "Ranked 8th worldwide" },
       desc: {
-        zh: "建構 end-to-end placement pipeline,包含 legalization、detailed placement、STA feedback 與 CUDA 加速 evaluation。將 TNS 改善 67.78%,同時略微降低 HPWL 與功耗。",
-        en: "Built an end-to-end placement pipeline with legalization, detailed placement, STA feedback, and CUDA-accelerated evaluation. Improved TNS by 67.78% while slightly reducing HPWL and power."
+        zh: "指導教授：劉建男。規劃 7nm（ASAP7）incremental placement 流程，涵蓋 14 個 benchmark，整合 Abacus legalization、FLUTE/Elmore RC delay 模型與 OpenTimer STA（以 OpenROAD 驗證）。我負責用 agglomerative hierarchical clustering 做 high-fanout buffer insertion，搭配隊友的 dynamic programming 階段，整體流程在 aes_cipher_top 上讓 Total Negative Slack 減少 67.78%、Half-Perimeter Wirelength 減少 1.99%、功耗減少 2.0%。另外用 CUDA GPU kernel 加速每輪的 delay 重估，並把 hyperplane 層級的 dynamic programming 狀態轉移分到多個 thread 平行執行（8 個 CPU thread 最多加速 32.79%）。這套程式碼後來由實驗室研究生沿用。",
+        en: "Advisor: Prof. Chien-Nan Jimmy Liu. Planned the 7nm (ASAP7) incremental placement pipeline across 14 benchmarks, integrating Abacus legalization, FLUTE/Elmore RC delay modeling, and OpenTimer STA (verified in OpenROAD). I owned high-fanout buffer insertion via agglomerative hierarchical clustering; together with my teammates' dynamic programming stage, the combined flow cut Total Negative Slack by 67.78%, Half-Perimeter Wirelength by 1.99%, and power by 2.0% on aes_cipher_top. I also accelerated per-iteration delay re-estimation with a CUDA GPU kernel and parallelized hyperplane-level dynamic programming state transitions across threads (up to 32.79% speedup on 8 CPU threads). Graduate researchers in the lab later adopted the codebase."
       },
       metrics: [
         { label: "TNS", value: "+67.78%" },
@@ -1493,10 +1492,10 @@ window.SITE_DATA = {
     },
     {
       title: "CME Group University Trading Challenge",
-      time: { zh: "2025.09 – 2025.11", en: "Sep 2025 – Nov 2025" },
+      time: { zh: "2025.09 - 2025.11", en: "Sep 2025 - Nov 2025" },
       desc: {
-        zh: "赴美交換期間參與國際金融衍生性商品競賽,與跨國團隊在 CME 模擬平台設計與執行交易策略,並應用資料分析提升決策精準度。",
-        en: "International derivatives competition during exchange at UIUC. Designed trading strategies with an international team on CME's simulated platform; applied data analysis to improve decision quality."
+        zh: "在 UIUC 交換期間參加的國際金融衍生性商品競賽。和跨國隊友在 CME 模擬交易平台上設計並執行交易策略，用資料分析輔助下單判斷。",
+        en: "An international derivatives competition I joined during my UIUC exchange. With an international team, I designed and ran trading strategies on CME's simulated platform and used data analysis to guide trading decisions."
       },
       tags: ["Trading", "Microstructure", "Data Analysis"]
     }
@@ -1504,12 +1503,56 @@ window.SITE_DATA = {
 
   projects: [
     {
+      title: "CUDA Attention Kernel & LLM Inference Benchmarking",
+      time: "2026",
+      stack: "CUDA · FlashAttention-style kernels · Llama-3.2-1B",
+      desc: {
+        zh: "經過 7 個版本迭代，實作 FlashAttention 式的 CUDA attention kernel，在 40 種 shape 上相對 naive 版本達到 2.65× 幾何平均加速；另外建立考量準確率的 Llama-3.2-1B 推論 benchmark。",
+        en: "Built FlashAttention-style CUDA attention kernels across 7 iterations, reaching a 2.65× geomean speedup over naive across 40 shapes, and set up accuracy-aware Llama-3.2-1B inference benchmarks."
+      },
+      tags: ["CUDA", "Attention", "LLM Inference"]
+    },
+    {
+      title: "OpenROAD QoR Explorer",
+      time: "2026",
+      stack: "Python · Tcl · Docker · OpenROAD / ORFS · ASAP7",
+      desc: {
+        zh: "在 OpenROAD-flow-scripts 的完整 RTL-to-GDS 流程上做參數掃描與 QoR 分析：aes 設計、ASAP7 製程、4 個 flow 旋鈕、34 組 run（含 Latin-hypercube 取樣）。產出 sensitivity 排名與 power-vs-timing Pareto front，發現 SDC 時脈週期主導所有 QoR 指標（|ρ| 0.93-0.99），而 PLACE_DENSITY ≤ 0.70 會被 placer 靜默 clamp。",
+        en: "Parameter sweep and QoR analysis over a full RTL-to-GDS flow on OpenROAD-flow-scripts: the aes design on ASAP7, 4 flow knobs, 34 runs including Latin-hypercube sampling. Produced a sensitivity ranking and a power-vs-timing Pareto front, and found that the SDC clock period dominates every QoR metric (|ρ| 0.93-0.99) and that the placer silently clamps PLACE_DENSITY ≤ 0.70."
+      },
+      tags: ["EDA", "OpenROAD", "Physical Design", "QoR"],
+      link: "https://github.com/kiwii424/OpenROAD-QoR-Explorer",
+      demo: "demo-openroad.html"
+    },
+    {
+      title: "CUDA Acceleration of CNN Forward Convolution (ECE 408, UIUC)",
+      time: "2025",
+      stack: "CUDA C/C++ · GPU Profiling",
+      desc: {
+        zh: "先 profile CNN 前向卷積的 kernel，找出記憶體頻寬瓶頸，再套用 kernel fusion、shared-memory tiling、pinned memory、多 stream 非同步傳輸與 Tensor Cores，執行時間減少 47.9%（從 73.85 ms 降到 38.49 ms）。",
+        en: "Profiled CNN forward convolution kernels to diagnose memory-bandwidth bottlenecks, then applied kernel fusion, shared-memory tiling, pinned memory, multi-stream async transfers, and Tensor Cores, cutting runtime by 47.9% (73.85 ms to 38.49 ms)."
+      },
+      tags: ["CUDA", "Kernel Fusion", "Tiling", "Profiling"],
+      link: "https://github.com/kiwii424/Applied-Parallel-Programming/tree/main/Project",
+      demo: "demo-cuda.html"
+    },
+    {
+      title: "Transformer Attention Block in RTL (Digital Circuits and Systems)",
+      time: "2024",
+      stack: "SystemVerilog",
+      desc: {
+        zh: "用 SystemVerilog 設計 datapath，計算 I·Iᵀ、逐列的 average-threshold activation 與矩陣-向量輸出；乘法器做 pipeline，對稱的乘積矩陣只存一半。",
+        en: "Designed a SystemVerilog datapath for I·Iᵀ, row-wise average-threshold activation, and matrix-vector output; pipelined the multipliers and stored only half of the symmetric product matrix."
+      },
+      tags: ["RTL", "SystemVerilog", "Attention"]
+    },
+    {
       title: "Conditional EDM Diffusion from Scratch",
       time: "2026",
       stack: "PyTorch · EDM / Karras · CLIP · CFG · Heun Sampler",
       desc: {
-        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自實作，無任何預訓練生成權重。多 guidance oversample + FID-aware 挑選，FID 27.88 / CLIP-T 0.2800，雙指標超過最強 baseline，評測排名第 1。",
-        en: "Conditional diffusion built fully from scratch: ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA all hand-implemented, no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, beating the strongest baseline on both metrics and ranking 1st."
+        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自己實作，沒有用任何預訓練生成權重。用多組 guidance oversample 再做 FID-aware 挑選，得到 FID 27.88 / CLIP-T 0.2800，兩項都超過最強 baseline，評測排名第 1。",
+        en: "Conditional diffusion built from scratch: the ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA are all hand-implemented, with no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, which beat the strongest baseline on both metrics and ranked 1st."
       },
       tags: ["Diffusion", "EDM", "CFG", "PyTorch"],
       link: "https://github.com/kiwii424/Generative-Artificial-Intelligence/tree/main/06-conditional-edm-image-generation",
@@ -1520,47 +1563,23 @@ window.SITE_DATA = {
       time: "2026",
       stack: "Python · FastAPI · LangChain · FAISS · BM25 · Kubernetes · Docker · Terraform · Azure",
       desc: {
-        zh: "建構 RAG 系統用於 NLP 論文問答,整合 hybrid retrieval、HyDE、RRF fusion 與 reranking;以 Docker/Kubernetes 部署輕量 cloud-native 服務於 AKS,並用 Terraform 管理基礎設施。將 answer correctness 提升至 65/100、evidence score 至 0.32,優於 baseline 的 48/100 與 0.26。",
-        en: "Built a RAG system for question answering over NLP papers with hybrid retrieval, HyDE, RRF fusion, and reranking. Deployed a lightweight cloud-native service on AKS using Docker/Kubernetes with Terraform-managed infrastructure. Improved answer correctness to 65/100 and evidence score to 0.32 (baseline: 48 / 0.26)."
+        zh: "建立 NLP 論文問答的 RAG 系統，整合 hybrid retrieval、HyDE、RRF fusion 與 reranking；用 Docker/Kubernetes 把輕量服務部署到 AKS，基礎設施用 Terraform 管理。answer correctness 提升到 65/100、evidence score 提升到 0.32，baseline 為 48/100 與 0.26。",
+        en: "Built a RAG system for question answering over NLP papers with hybrid retrieval, HyDE, RRF fusion, and reranking. Deployed it as a lightweight service on AKS with Docker/Kubernetes, with infrastructure managed in Terraform. Answer correctness rose to 65/100 and evidence score to 0.32 (baseline: 48 / 0.26)."
       },
       tags: ["RAG", "LangChain", "FAISS", "LLM", "K8s", "Azure"],
       link: "https://github.com/kiwii424/Generative-Artificial-Intelligence/tree/main/02-research-paper-rag",
       demo: "demo-rag.html"
     },
     {
-      title: "OpenROAD QoR Explorer",
-      time: "2026",
-      stack: "Python · Tcl · Docker · OpenROAD / ORFS · ASAP7",
-      desc: {
-        zh: "在 OpenROAD-flow-scripts 的完整 RTL-to-GDS 流程上做參數掃描與 QoR 分析:aes 設計、ASAP7 製程、4 個 flow 旋鈕、34 組 run(含 Latin-hypercube 取樣)。產出 sensitivity 排名與 power-vs-timing Pareto front,發現 SDC 時脈週期主導所有 QoR 指標(|ρ| 0.93–0.99),而 PLACE_DENSITY ≤ 0.70 會被 placer 靜默 clamp。",
-        en: "Parameter sweep and QoR analysis over a full RTL-to-GDS flow on OpenROAD-flow-scripts: the aes design on ASAP7, 4 flow knobs, 34 runs including Latin-hypercube sampling. Produced a sensitivity ranking and a power-vs-timing Pareto front; found the SDC clock period dominates every QoR metric (|ρ| 0.93–0.99) while PLACE_DENSITY ≤ 0.70 is silently clamped by the placer."
-      },
-      tags: ["EDA", "OpenROAD", "Physical Design", "QoR"],
-      link: "https://github.com/kiwii424/OpenROAD-QoR-Explorer",
-      demo: "demo-openroad.html"
-    },
-    {
       title: "Node Classification with GATv2",
       time: "2025",
       stack: "Python · PyTorch · GATv2 · GNN",
       desc: {
-        zh: "建構並調校 GATv2 pipeline,用於社群圖的多類別節點分類。透過 noise injection、AMP、regularization 與 mixed-precision 訓練,將 accuracy 比 baseline 提升 4.2 個百分點。",
-        en: "Built and tuned a GATv2 pipeline for multi-class node classification on a social graph. Improved accuracy by 4.2 points over baseline using noise injection, AMP, regularization, and mixed-precision training."
+        zh: "建立並調校 GATv2 pipeline，用於社群圖的多類別節點分類。透過 noise injection、AMP、regularization 與 mixed-precision 訓練，accuracy 比 baseline 高 4.2 個百分點。",
+        en: "Built and tuned a GATv2 pipeline for multi-class node classification on a social graph. Noise injection, AMP, regularization, and mixed-precision training raised accuracy 4.2 points over baseline."
       },
       tags: ["GNN", "GATv2", "PyTorch"],
       link: "https://github.com/kiwii424/Generative-Artificial-Intelligence"
-    },
-    {
-      title: "GPU Optimization for CNN Forward Convolution",
-      time: "2025",
-      stack: "CUDA C/C++ · GPU Profiling",
-      desc: {
-        zh: "使用 im2col、kernel fusion、tiling、loop unrolling 與 stream parallelism 優化 CNN 前向卷積。op time 總和從 60 ms 的滿分門檻壓到 38.49 ms,再快 35.9%。",
-        en: "Optimized CNN forward convolution using im2col, kernel fusion, tiling, loop unrolling, and stream parallelism. Brought total op time to 38.49 ms, 35.9% under the 60 ms full-credit bar."
-      },
-      tags: ["CUDA", "Kernel Fusion", "Tiling", "Profiling"],
-      link: "https://github.com/kiwii424/Applied-Parallel-Programming/tree/main/Project",
-      demo: "demo-cuda.html"
     }
   ],
 
@@ -1574,18 +1593,20 @@ window.SITE_DATA = {
   ],
 
   activities: [
-    { role: { zh: "公關部員", en: "PR Member" }, org: { zh: "新竹 × 清交梅竹黑客松", en: "Hsinchu × NTHU/NCTU Meichu Hackathon" }, time: "2022.03 – 2023.11",
-      bullets: { zh: ["負責企業名單開發、建檔、聯繫與贊助洽談", "與三間大型企業接洽,包含 Google、104 人力銀行、羅技電子", "成功爭取總贊助金額近新台幣 200,000"], en: ["Sponsor list development, tracking, outreach, and negotiation", "Connected with Google, 104 Job Bank, and Logitech", "Secured ~TWD 200,000 in total sponsorship"] } },
-    { role: { zh: "公關部長/副招集人", en: "PR Lead / Deputy Coordinator" }, org: { zh: "清交九系聯合耶誕舞會", en: "NTHU/NCTU Joint Christmas Ball" }, time: "2023.04 – 2023.12",
-      bullets: { zh: ["主責企業開發與贊助接洽,對接近 20 家企業", "獲得總價值約新台幣 30,000 之贊助資源", "活動吸引近 500 位學生參與,回饋良好"], en: ["Led sponsor outreach with ~20 companies", "Secured sponsorship resources worth ~TWD 30,000", "Attracted nearly 500 student participants"] } },
-    { role: { zh: "人力部員", en: "HR Member" }, org: { zh: "陽明交大 電機系學會", en: "NYCU EE Student Association" }, time: "2023.07 – 2024.07",
-      bullets: { zh: ["擔任一日營、電機週等活動招集人,負責人力調度與活動流程規劃", "與多部門協作溝通,確保專案進度如期完成,培養多任務控管與穩定執行能力"], en: ["Coordinator for One-day Camp & EE Week — staffing & run-of-show", "Cross-team collaboration to keep projects on schedule"] } },
-    { role: { zh: "副招集人", en: "Deputy Coordinator" }, org: { zh: "陽明交大電機系 一日營", en: "NYCU EE One-day Camp" }, time: "2023.10 – 2024.01",
-      bullets: { zh: ["對外與系辦及三所高中協調,對內統籌人力與活動流程", "強化活動執行與突發狀況應對能力"], en: ["Coordinated with EE office & three high schools; managed staffing and flow", "Strengthened execution and incident response"] } },
-    { role: { zh: "籌辦團隊成員", en: "Organizing Team" }, org: { zh: "新竹市政府「怕胖市集」", en: "Hsinchu City 'Pa-Pang' Market Festival" }, time: "2023.04 – 2023.07",
-      bullets: { zh: ["與攝商及合作單位進行溝通協調,並協助大型市集活動流程規劃與現場執行", "培養資源整合與群眾應對能力"], en: ["Vendor & partner coordination; event planning and on-site execution", "Built resource integration and crowd-handling skills"] } },
-    { role: { zh: "球隊經理", en: "Team Manager" }, org: { zh: "陽明交大 羽球校隊", en: "NYCU Badminton Varsity" }, time: "2022.09 – 2025.07",
-      bullets: { zh: ["處理球隊內勤行政、比賽資料整理、網站管理與廠商聯繫", "強化細節控管與穩定行政執行能力"], en: ["Team operations, match data, website, vendor coordination", "Strong attention to detail and reliable execution"] } }
+    { role: { zh: "女性 STEM 推廣", en: "Women in STEM Outreach" }, org: { zh: "陽明交大 · UIUC", en: "NYCU · UIUC" }, time: "2022.09 - 2026.06",
+      bullets: { zh: ["輔導高中女生認識 STEM 與出國留學的路徑（陽明交大，4 年）", "Phi Sigma Rho 全國工程姊妹會與 Women in Engineering 成員（UIUC，2025 秋季）"], en: ["Mentored high school girls on STEM and study-abroad pathways (NYCU, 4 years)", "Member of Phi Sigma Rho National Engineering Sorority and Women in Engineering (UIUC, Fall 2025)"] } },
+    { role: { zh: "公關部員", en: "PR Member" }, org: { zh: "新竹 × 清交梅竹黑客松", en: "Hsinchu × NTHU/NCTU Meichu Hackathon" }, time: "2022.03 - 2023.11",
+      bullets: { zh: ["負責企業名單開發、建檔、聯繫與贊助洽談", "與三間大型企業接洽，包含 Google、104 人力銀行、羅技電子", "爭取到總額近新台幣 200,000 元的贊助"], en: ["Built, tracked, and contacted the sponsor list, and negotiated sponsorships", "Connected with Google, 104 Job Bank, and Logitech", "Secured ~TWD 200,000 in total sponsorship"] } },
+    { role: { zh: "公關部長/副召集人", en: "PR Lead / Deputy Coordinator" }, org: { zh: "清交九系聯合耶誕舞會", en: "NTHU/NCTU Joint Christmas Ball" }, time: "2023.04 - 2023.12",
+      bullets: { zh: ["主責企業開發與贊助接洽，對接近 20 家企業", "獲得總價值約新台幣 30,000 元的贊助資源", "活動有近 500 位學生參加"], en: ["Led sponsor outreach with ~20 companies", "Secured sponsorship resources worth ~TWD 30,000", "Nearly 500 students attended"] } },
+    { role: { zh: "人力部員", en: "HR Member" }, org: { zh: "陽明交大 電機系學會", en: "NYCU EE Student Association" }, time: "2023.07 - 2024.07",
+      bullets: { zh: ["擔任一日營、電機週等活動召集人，負責人力調度與活動流程規劃", "和其他部門協調，讓活動照進度完成"], en: ["Coordinator for One-day Camp and EE Week: staffing and run-of-show", "Worked with other teams to keep events on schedule"] } },
+    { role: { zh: "副召集人", en: "Deputy Coordinator" }, org: { zh: "陽明交大電機系 一日營", en: "NYCU EE One-day Camp" }, time: "2023.10 - 2024.01",
+      bullets: { zh: ["對外與系辦及三所高中協調，對內統籌人力與活動流程"], en: ["Coordinated with the EE office and three high schools; managed staffing and event flow"] } },
+    { role: { zh: "籌辦團隊成員", en: "Organizing Team" }, org: { zh: "新竹市政府「怕胖市集」", en: "Hsinchu City 'Pa-Pang' Market Festival" }, time: "2023.04 - 2023.07",
+      bullets: { zh: ["與攤商及合作單位溝通協調，協助大型市集的流程規劃與現場執行"], en: ["Coordinated vendors and partners; helped plan the event and run it on site"] } },
+    { role: { zh: "球隊經理", en: "Team Manager" }, org: { zh: "陽明交大 羽球校隊", en: "NYCU Badminton Varsity" }, time: "2022.09 - 2025.07",
+      bullets: { zh: ["處理球隊內勤行政、比賽資料整理、網站管理與廠商聯繫"], en: ["Handled team admin, match records, the team website, and vendor contacts"] } }
   ],
 
   trips: [
@@ -1602,7 +1623,7 @@ window.SITE_DATA = {
     { id: "camping",   date: "2025.02.28 – 03.02", flag: "🇹🇼", place: { zh: "露營", en: "Camping" }, lat: 24.2,  lng: 121.3,  note: { zh: "帳篷、星星、冷到睡不著。", en: "Tent, stars, too cold to sleep." } },
     { id: "taichung",  date: "2025.03.16 – 03.19", flag: "🇹🇼", place: { zh: "台中", en: "Taichung" }, lat: 24.15, lng: 120.67, note: { zh: "老宅咖啡與午後陽光。", en: "Old-house cafés and slow afternoons." } },
     { id: "phuquoc",   date: "2025.04.01 – 04.05", flag: "🇻🇳", place: { zh: "富國島", en: "Phú Quốc" }, lat: 10.22, lng: 103.96, note: { zh: "海水比想像中藍。", en: "The sea bluer than expected." } },
-    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市,每一餐都是散文。", en: "A city of street food; every meal reads like an essay." } },
+    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市，每一餐都是散文。", en: "A city of street food; every meal reads like an essay." } },
     { id: "hk",        date: "2025.06.21 – 06.25", flag: "🇭🇰", place: { zh: "香港 · 澳門", en: "Hong Kong · Macau" }, lat: 22.32, lng: 114.17, note: { zh: "叮叮車、維多利亞港與大三巴。", en: "Trams, the harbor, and the Ruins of St. Paul's." } },
     { id: "vn",        date: "2025.07.15 – 07.19", flag: "🇻🇳", place: { zh: "峴港", en: "Da Nang" }, lat: 16.05, lng: 108.21, note: { zh: "濾掛咖啡與摩托車的洪流。", en: "Drip coffee and rivers of scooters." } },
     { id: "chicago",   date: "2025.08.13",         flag: "🇺🇸", place: { zh: "芝加哥", en: "Chicago" }, lat: 41.88, lng: -87.63, note: { zh: "降落在交換之地的第一天。", en: "Day one of the exchange." } },
@@ -1656,7 +1677,7 @@ window.SITE_DATA = {
 
   ui: {
     download_resume: { zh: "下載履歷 PDF", en: "Download Resume PDF" },
-    resume_path: "uploads/Resume_Meredith_AI-46b41e2b.pdf",
+    resume_path: "uploads/Resume_Meredith_Huang.pdf",
     section_labels: {
       about:          { zh: "關於",     en: "About" },
       education:      { zh: "學歷",     en: "Education" },
@@ -1695,7 +1716,7 @@ window.SITE_DATA = {
   <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
   <script type="text/babel" src="intro.jsx"></script>
   <script type="text/babel">
-// app.jsx — Meredith Huang personal site
+// app.jsx: Meredith Huang personal site
 const { useState, useEffect, useRef } = React;
 
 function useLocal(key, initial) {
@@ -1844,9 +1865,9 @@ function Home({ lang, setView }) {
       </div>
       <FadeIn className="hero-aside">
         <div className="hero-meta">{lang === "zh" ? "目前身份" : "Currently"}<b>{lang === "zh" ? "交大 研究助理" : "Research Assistant at NYCU"}</b></div>
-        <div className="hero-meta">{lang === "zh" ? "研究方向" : "Research"}<b>{lang === "zh" ? "電腦視覺 · 生成式 AI · EDA" : "Computer Vision · Generative AI · EDA"}</b></div>
+        <div className="hero-meta">{lang === "zh" ? "方向" : "Focus"}<b>{lang === "zh" ? "EDA for AI · 軟硬體協同設計 · 電腦視覺" : "EDA for AI · HW/SW Co-design · Computer Vision"}</b></div>
         <div className="hero-meta">{lang === "zh" ? "最近在想什麼" : "Lately"}<b>{lang === "zh" ? "量化交易、有沒有放假、想去滑雪" : "Quant · Days off · Skiing plans"}</b></div>
-        <div className="hero-meta">{lang === "zh" ? "所在地" : "Based"}<b>{t(d.profile.location, lang)}</b><i className="sub">📍 {lang === "zh" ? "宜蘭、新竹" : "Yilan · Hsinchu"}</i></div>
+        <div className="hero-meta">{lang === "zh" ? "所在地" : "Based"}<b>{t(d.profile.location, lang)}</b><i className="sub">{lang === "zh" ? "宜蘭、新竹" : "Yilan · Hsinchu"}</i></div>
         <div className="hero-links">
           {d.profile.socials.map((s, i) => (
             <a key={i} href={s.href} target="_blank" rel="noopener">{s.label}</a>
@@ -2074,7 +2095,7 @@ function Professional({ lang, setView }) {
           <FadeIn>
             <h2><span className="num">09</span> {t(d.ui.section_labels.contact, lang)}</h2>
             <p className="about-body" style={{ marginBottom: "1.6rem" }}>
-              {lang === "zh" ? "歡迎聊聊研究、合作或是任何旅途上的相遇。" : "Always happy to talk about research, collaboration, or anything along the way."}
+              {lang === "zh" ? "想聊研究、合作或旅行，都歡迎來信。" : "I'm happy to talk about research, collaboration, or travel."}
             </p>
             <div className="contact-list">
               {d.profile.socials.map((s, i) => (
@@ -2112,7 +2133,7 @@ function dotField() {
 }
 
 // Simplified world outline (continents as line paths, equirectangular ~1000x500)
-// Hand-traced, deliberately abstract — matches the editorial line aesthetic.
+// Hand-traced and deliberately abstract, to match the editorial line aesthetic.
 const WORLD_PATHS = [
   // North America
   "M 90,110 L 130,95 L 175,90 L 215,100 L 250,115 L 268,135 L 275,160 L 270,185 L 250,205 L 225,215 L 215,235 L 230,260 L 245,275 L 240,295 L 220,290 L 200,275 L 185,255 L 170,235 L 155,215 L 140,205 L 125,200 L 108,185 L 95,165 L 88,140 Z",
@@ -2256,7 +2277,7 @@ function Footprint({ lang, mapStyle }) {
             {lang === "zh" ? <>走過的<em>每一個</em>地方</> : <>Every <em>place</em> I've been</>}
           </h1>
           <p className="foot-subtitle">
-            {lang === "zh" ? "一段段短暫的停留,一張張還沒洗出來的照片。" : "Brief stops, and photos still waiting to be developed."}
+            {lang === "zh" ? "一段段短暫的停留，一張張還沒洗出來的照片。" : "Brief stops, and photos still waiting to be developed."}
           </p>
         </div>
         <div className="foot-counts">
