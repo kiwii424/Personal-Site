@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Demo · Research-Paper QA — RAG Pipeline</title>
+<title>Demo · Research-Paper QA: RAG Pipeline</title>
 <script>
 (function(){var d=document.documentElement;
 try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
@@ -22,8 +22,8 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <main class="wrap">
 <a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
 <div class="eyebrow">Retrieval-Augmented QA</div>
-<h1><span class="zh">Research-Paper QA — <em>RAG</em> Pipeline 與部署服務</span><span class="en">Research-Paper QA — <em>RAG</em> Pipeline &amp; Deployed Service</span></h1>
-<p class="lead"><span class="zh">輸入一篇 NLP 論文全文和一個問題，系統回傳簡短答案，加上支撐答案的原文證據片段。送去評分的證據就是 LLM 實際看到的 context，背後不多塞任何東西。</span><span class="en">Given a paper's full text and a question, the system returns a short answer plus the exact evidence spans that support it. The evidence submitted for scoring is exactly the context the model saw — nothing extra behind the scenes.</span></p>
+<h1><span class="zh">Research-Paper QA：<em>RAG</em> Pipeline 與部署服務</span><span class="en">Research-Paper QA: <em>RAG</em> Pipeline &amp; Deployed Service</span></h1>
+<p class="lead"><span class="zh">輸入一篇 NLP 論文全文和一個問題，系統回傳簡短答案，加上支撐答案的原文證據片段。送去評分的證據就是 LLM 實際看到的 context，沒有另外加東西。</span><span class="en">Given a paper's full text and a question, the system returns a short answer plus the exact evidence spans that support it. The evidence submitted for scoring is exactly the context the model saw, with nothing extra added behind the scenes.</span></p>
 <div class="stats">
 <div class="stat"><b>48 → <i>65</i></b><span>Answer correctness /100</span></div>
 <div class="stat"><b>0.26 → <i>0.32</i></b><span>Evidence score</span></div>
@@ -31,8 +31,8 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <div class="stat"><b>&lt; 1 s</b><span class="zh">雲端服務 · scale-to-zero</span><span class="en">Cloud service · scale-to-zero</span></div>
 </div>
 <h2><span class="num">01</span><span class="zh">這個專案在做什麼</span><span class="en">What this project does</span></h2>
-<p><span class="zh">任務是論文問答：hidden test set 有 100 篇 NLP 論文、每篇一個問題，系統要給出答案和證據片段。評分有兩項——答案正確性由 LLM judge 判對錯；證據分數是各片段的 ROUGE-L 除以送出的片段數，多塞片段會直接扣分。這個專案從研究腳本一路做到可部署的服務：<code>pipeline/</code> 在 benchmark 上衝分，<code>service/</code> 把同一套想法包成有測試、容器化、可以對任意貼上論文問答的 API。</span><span class="en">The task is paper QA: a hidden test set of 100 NLP papers, one question each; the system must return an answer and evidence spans. Scoring is two-fold — answer correctness from a binary LLM judge, and an evidence score of per-span ROUGE-L divided by the number of submitted spans, so padding actively hurts. The project goes from research script to deployable service: <code>pipeline/</code> maximizes benchmark scores, <code>service/</code> repackages the idea as a tested, containerized API that answers questions over any pasted paper.</span></p>
-<h2><span class="num">02</span><span class="zh">實際問答展示</span><span class="en">Live example</span></h2>
+<p><span class="zh">任務是論文問答：hidden test set 有 100 篇 NLP 論文、每篇一個問題，系統要給出答案和證據片段。評分有兩項：答案正確性由 LLM judge 判對錯；證據分數是各片段的 ROUGE-L 除以送出的片段數，多塞片段會直接扣分。這個專案從研究腳本一路做到可部署的服務：<code>pipeline/</code> 在 benchmark 上衝分，<code>service/</code> 把同一套想法包成有測試、容器化、可以對任意貼上論文問答的 API。</span><span class="en">The task is paper QA: a hidden test set of 100 NLP papers, one question each; the system must return an answer and evidence spans. Scoring has two parts: answer correctness from a binary LLM judge, and an evidence score of per-span ROUGE-L divided by the number of submitted spans, so padding lowers the score. The project goes from research script to deployable service: <code>pipeline/</code> maximizes benchmark scores, <code>service/</code> repackages the idea as a tested, containerized API that answers questions over any pasted paper.</span></p>
+<h2><span class="num">02</span><span class="zh">問答範例</span><span class="en">Example</span></h2>
 <div class="qa-demo">
 <div class="qa-paper">
 <div class="qa-paper-head mono"><span class="zh">論文全文（輸入）</span><span class="en">Paper full text (input)</span></div>
@@ -54,7 +54,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 </div>
 <h2><span class="num">03</span><span class="zh">怎麼做</span><span class="en">How it works</span></h2>
 <details class="step" open>
-<summary><span class="n">1</span>Parent–child chunking<span class="hint">DocumentProcessor</span></summary>
+<summary><span class="n">1</span>Parent-child chunking<span class="hint">DocumentProcessor</span></summary>
 <div class="body"><span class="zh">依句子切 chunk，尺寸從資料量出來：golden evidence 中位數 216 字元，所以 child chunk 目標 200 字元（上限 350、重疊 2 句），每個 child 保留約 1,200 字元的 parent window 給 reranker 和 LLM 當上下文。</span><span class="en">Sentence-based chunking sized from the data: golden evidence spans have a median of 216 characters, so child chunks target 200 chars (max 350, 2-sentence overlap), each keeping a ~1,200-char parent window for the reranker and the LLM.</span></div>
 </details>
 <details class="step">
@@ -71,7 +71,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 </details>
 <details class="step">
 <summary><span class="n">5</span>Sentence-level refinement<span class="hint">evidence = context</span></summary>
-<div class="body"><span class="zh">生成前把 top chunk 拆成單句與滑動視窗重新打分，選出最小、最精準的不重疊片段——這些片段同時是送去評分的證據和 LLM 的 context，一致性由構造保證。</span><span class="en">Before generation, single sentences and sliding windows from the top chunks are re-scored; the best non-overlapping spans become both the submitted evidence and the LLM context, so the faithfulness constraint holds by construction.</span></div>
+<div class="body"><span class="zh">生成前把 top chunk 拆成單句與滑動視窗重新打分，選出最小、最精準的不重疊片段，這些片段同時是送去評分的證據和 LLM 的 context，一致性由構造保證。</span><span class="en">Before generation, single sentences and sliding windows from the top chunks are re-scored; the best non-overlapping spans become both the submitted evidence and the LLM context, so the faithfulness constraint holds by construction.</span></div>
 </details>
 <details class="step">
 <summary><span class="n">6</span>Type-aware generation<span class="hint">Llama-3.2-3B</span></summary>
@@ -79,8 +79,8 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 </details>
 <div class="note">
 <div class="t"><span class="zh">留下來的負面結果</span><span class="en">Negative results, kept on purpose</span></div>
-<p style="margin:0 0 .5rem"><span class="zh">「長片段加分」：假設長片段與 golden evidence 重疊更多，結果兩項指標都變差（0.249 / 50）。Cross-encoder 本來就校準得好，加分只是把平庸的長片段推上去。</span><span class="en">A length bonus (hypothesis: longer spans overlap golden evidence more) made both metrics worse (0.249 / 50) — the cross-encoder is already well calibrated, and the bonus just promoted mediocre long spans.</span></p>
-<p style="margin:0"><span class="zh">「Adaptive K 從 1 開始」：public split 上證據分 +0.044，但 hidden set 正確性掉 9 篇——弱答案偵測器放過太多看似合理其實錯誤的 K=1 答案。</span><span class="en">Adaptive K starting at 1 gained +0.044 evidence on the public split but lost 9 papers of correctness on the hidden set — the weak-answer detector passed too many plausible-but-wrong K=1 answers.</span></p>
+<p style="margin:0 0 .5rem"><span class="zh">「長片段加分」：假設長片段與 golden evidence 重疊更多，結果兩項指標都變差（0.249 / 50）。Cross-encoder 本來就校準得好，加分只是把平庸的長片段推上去。</span><span class="en">A length bonus (hypothesis: longer spans overlap golden evidence more) made both metrics worse (0.249 / 50). The cross-encoder is already well calibrated, so the bonus only promoted mediocre long spans.</span></p>
+<p style="margin:0"><span class="zh">「Adaptive K 從 1 開始」：public split 上證據分 +0.044，但 hidden set 正確性掉 9 篇，因為弱答案偵測器放過太多看似合理其實錯誤的 K=1 答案。</span><span class="en">Adaptive K starting at 1 gained +0.044 evidence on the public split but lost 9 papers of correctness on the hidden set; the weak-answer detector passed too many plausible-but-wrong K=1 answers.</span></p>
 </div>
 <h2><span class="num">04</span><span class="zh">研究管線 vs 部署服務</span><span class="en">Research pipeline vs deployed service</span></h2>
 <table>

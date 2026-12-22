@@ -1,4 +1,4 @@
-/* Intro — riso print full-screen opener (3 scenes, matches storyboard) */
+/* Intro: riso print full-screen opener (3 scenes, matches storyboard) */
 #mh-intro{position:fixed;inset:0;z-index:200;overflow:hidden;cursor:pointer;font-family:'LXGW WenKai TC',sans-serif;color:#171717}
 #mh-intro *{box-sizing:border-box}
 .in-scene{position:absolute;inset:0;background:#F2EEE4}
