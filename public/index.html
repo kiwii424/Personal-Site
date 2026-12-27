@@ -1363,6 +1363,20 @@ html[lang="zh-Hant"] body{line-height:1.95;letter-spacing:.035em}
 
 .course-photo .ph-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
 .course-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course-gallery{margin:1.4rem 0 2rem}
+.cg-frame{position:relative;aspect-ratio:3/2;max-height:520px;width:100%;border:1px solid var(--hairline);overflow:hidden;background:#171717}
+.cg-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 320ms var(--ease-out),visibility 0s linear 320ms}
+.cg-slide.on{opacity:1;visibility:visible;transition:opacity 320ms var(--ease-out)}
+.cg-slide img,.cg-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cg-slide video{object-fit:contain;background:#171717}
+.cg-nav{position:absolute;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;border:1.5px solid var(--paper);background:rgba(23,23,23,.45);color:var(--paper);font-size:1.4rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.cg-nav.prev{left:.6rem}.cg-nav.next{right:.6rem}
+.cg-nav:hover{background:var(--accent);border-color:var(--accent)}
+.cg-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.6rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cg-dots{display:flex;gap:.45rem}
+.cg-dots button{width:.55rem;height:.55rem;padding:0;border:1px solid var(--ink-soft);background:transparent;cursor:pointer}
+.cg-dots button.on{background:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){.cg-frame{aspect-ratio:4/5;max-height:none}.cg-nav{width:2rem;height:2rem;font-size:1.2rem}}
 .course-groups{display:flex;flex-direction:column;gap:calc(var(--space-unit)*1.3)}
 .edu-item.clickable{cursor:pointer;padding:.6rem;margin:-.6rem;transition:background 300ms var(--ease-out)}
 .edu-item.clickable:hover{background:var(--paper-2)}
@@ -1683,8 +1697,14 @@ window.SITE_DATA = {
     nycu: {
       eyebrow: { zh: "修課紀錄", en: "Coursework" },
       title: { zh: "陽明交大 · 電機工程", en: "NYCU · Electronics and Electrical Engineering" },
-      photo: "uploads/grad-nycu.jpg",
-      photoLabel: { zh: "畢業照", en: "Graduation photo" },
+      photoLabel: { zh: "畢業照", en: "Graduation photos" },
+      photos: [
+        { src: "uploads/grad-nycu-1.jpg", alt: { zh: "電機學院畢業典禮背板前", en: "At the College of ECE 2026 commencement backdrop" } },
+        { src: "uploads/grad-nycu-2.jpg", alt: { zh: "畢業典禮台上", en: "On stage at commencement" } },
+        { src: "uploads/grad-nycu-3.jpg", pos: "25% 40%", alt: { zh: "校園裡拿著花束", en: "On campus with flowers" } },
+        { src: "uploads/grad-nycu-4.jpg", fit: "contain", alt: { zh: "典禮會場的氣球拱門前", en: "By the balloon arch at the ceremony" } },
+        { video: "uploads/grad-nycu.mp4", poster: "uploads/grad-nycu-video.jpg", alt: { zh: "上台撥穗影片", en: "Video of crossing the stage" } },
+      ],
       groups: [
         { label: { zh: "AI 與機器學習", en: "AI & Machine Learning" }, items: [{ zh: "生成式人工智慧", en: "Generative Artificial Intelligence", url: "https://github.com/kiwii424/Generative-Artificial-Intelligence" }, { zh: "機器學習概論與實作", en: "Introduction to Machine Learning and Practice", url: "https://github.com/kiwii424/Rockfall-Riot-AR-Game" }, { zh: "人工智慧導論", en: "Introduction to Artificial Intelligence", url: "https://github.com/kiwii424/Machine-Learning" }, { zh: "AI 無線通訊系統實驗", en: "AI Lab for Wireless Communication" }] },
         { label: { zh: "晶片與 EDA", en: "Chips & EDA" }, items: [{ zh: "電子設計自動化演算法與實作", en: "Electronic Design Automation Algorithms and Implementation", url: "https://github.com/kiwii424/EDA-Algorithms" }, { zh: "超大型積體電路設計導論", en: "Introduction to VLSI Design" }, { zh: "數位電路與系統", en: "Digital Circuits and Systems", url: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems" }, { zh: "邏輯設計", en: "Logic Design" }] },
@@ -1697,8 +1717,6 @@ window.SITE_DATA = {
     uiuc: {
       eyebrow: { zh: "交換修課", en: "Exchange Coursework" },
       title: { zh: "UIUC · 電機工程交換", en: "UIUC · EE Exchange" },
-      photo: "uploads/grad-uiuc.jpg",
-      photoLabel: { zh: "交換回憶", en: "Exchange memories" },
       groups: [
         { label: { zh: "平行運算", en: "Parallel Computing" }, items: [{ zh: "應用平行程式設計 (CUDA)", en: "Applied Parallel Programming (CUDA)", url: "https://github.com/kiwii424/Applied-Parallel-Programming" }] },
         { label: { zh: "金融科技與交易", en: "FinTech & Trading" }, items: [{ zh: "演算法市場微結構", en: "Algorithmic Mkt Microstructure" }, { zh: "高頻交易技術", en: "High Frequency Trading Tech" }] },
@@ -2405,6 +2423,39 @@ const FONT_PAIRS = [
   { id: "serif-classic", label: "雜誌 Serif" },
 ];
 
+function CourseGallery({ items, label, lang }) {
+  const [i, setI] = useState(0);
+  const touch = useRef(null);
+  const vids = useRef({});
+  const n = items.length;
+  const go = (k) => {
+    Object.values(vids.current).forEach((v) => v && v.pause());
+    setI((k + n) % n);
+  };
+  const it = items[i];
+  return (
+    <div className="course-gallery" aria-roledescription="carousel" aria-label={label}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }}>
+      <div className="cg-frame">
+        {items.map((m, k) => (
+          <div key={k} className={"cg-slide" + (k === i ? " on" : "")} aria-hidden={k !== i}>
+            {m.video
+              ? <video ref={(el) => { vids.current[k] = el; }} src={m.video} poster={m.poster} controls playsInline preload="none" aria-label={t(m.alt, lang)} />
+              : <img src={m.src} alt={t(m.alt, lang)} loading={k === 0 ? "eager" : "lazy"} style={m.fit === "contain" ? { objectFit: "contain" } : m.pos ? { objectPosition: m.pos } : null} />}
+          </div>
+        ))}
+        <button className="cg-nav prev" onClick={() => go(i - 1)} aria-label={lang === "zh" ? "上一張" : "Previous"}>‹</button>
+        <button className="cg-nav next" onClick={() => go(i + 1)} aria-label={lang === "zh" ? "下一張" : "Next"}>›</button>
+      </div>
+      <div className="cg-bar">
+        <span className="cg-count">{label} · {i + 1} / {n}</span>
+        <span className="cg-dots">{items.map((m, k) => <button key={k} className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={(k + 1) + " / " + n} />)}</span>
+      </div>
+    </div>
+  );
+}
+
 function Coursework({ lang, school, setView }) {
   const d = window.SITE_DATA;
   const c = d.coursework[school];
@@ -2414,9 +2465,10 @@ function Coursework({ lang, school, setView }) {
       <FadeIn>
         <div className="hero-eyebrow">{t(c.eyebrow, lang)}</div>
         <h1 className="foot-title">{t(c.title, lang)}</h1>
+        {c.photos ? <CourseGallery items={c.photos} label={t(c.photoLabel, lang)} lang={lang} /> : c.photo ? (
         <div className="course-photo">
           <img src={c.photo} alt="" onError={(e) => { e.target.parentNode.style.display = "none"; }} />
-        </div>
+        </div>) : null}
       </FadeIn>
       <div className="course-groups">
         {c.groups.map((g, i) => (
