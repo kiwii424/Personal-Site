@@ -1,4 +1,4 @@
-/* Shared shell for project demo pages — riso print style, follows the site's theme + language */
+/* Shared shell for project demo pages: riso print style, follows the site's theme + language */
 :root{--paper:#F2EEE4;--paper2:#F6F5F1;--ink:#171717;--ink2:#43403a;--ink3:#76705f;--coral:#E15A5A;--wine:#6B2B2A;--tex:rgba(23,23,23,.05);--line:rgba(23,23,23,.25);--soft:rgba(23,23,23,.06);--mono:"Space Mono",ui-monospace,monospace;--wen:"LXGW WenKai TC",serif}
 [data-theme="dark"]{--paper:#171717;--paper2:#211f1c;--ink:#F4F2ED;--ink2:#c9c4b8;--ink3:#8d877a;--tex:rgba(244,242,237,.05);--line:rgba(244,242,237,.3);--soft:rgba(244,242,237,.08)}
 html[data-lang="en"] .zh{display:none}

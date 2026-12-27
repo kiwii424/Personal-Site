@@ -1,4 +1,4 @@
-// intro.jsx — riso-print full-screen opener (3 scenes, click to advance)
+// intro.jsx: riso-print full-screen opener (3 scenes, click to advance)
 (function () {
 const { useState, useEffect, useRef } = React;
 const Ico = {
@@ -53,9 +53,9 @@ function Intro({ onDone }) {
   const tripCount = (D.trips || []).length;
   const moreList = (D.others || []).map(o => (o.title && o.title[lang]) || "").filter(Boolean).join(" · ");
   const name = zh ? ["黃淯琪", "Meredith"] : ["Meredith", "Huang"];
-  const brandbar = zh ? "電腦視覺 · 生成式 AI · EDA" : "Computer Vision · Generative AI · EDA";
+  const brandbar = zh ? "EDA for AI · 軟硬體協同設計 · 電腦視覺" : "EDA for AI · HW/SW Co-design · Computer Vision";
   const rows = [
-    { word: "RESEARCH", sub: zh ? "研究 · 電腦視覺 · 對抗式 ML" : "Computer Vision · Adversarial ML", ico: Ico.chip, red: false },
+    { word: "RESEARCH", sub: zh ? "研究 · EDA · CUDA · 對抗式 ML" : "EDA · CUDA · Adversarial ML", ico: Ico.chip, red: false },
     { word: "TRAVEL", sub: zh ? `足跡 · ${tripCount} 個停靠點` : `Footprints · ${tripCount} stops`, ico: Ico.plane, red: true },
     { word: "MORE OF ME", sub: moreList, ico: Ico.note, red: false }
   ];
