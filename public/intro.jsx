@@ -95,7 +95,7 @@ function Intro({ onDone }) {
       {sc === 2 && (
         <div className="in-scene in-tex in-coral">
           <div className="in-stage">
-            <div className="in-ghost" style={{ animation: "inGhost 300ms ease-out both" }}>26</div>
+            <div className="in-ghost" style={{ animation: "inGhost 300ms ease-out both" }}>27</div>
             <div className="in-mega in-out-mega in-slide" style={st(30)}>HEYYYY!</div>
             <div className="in-out-arrow" style={{ animation: "inArrow 360ms cubic-bezier(.22,1,.36,1) 150ms both" }}></div>
             <div className="in-out-word in-wipe" style={st(320)}>WELCOME</div>
