@@ -24,7 +24,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
 <div class="eyebrow">Retrieval-Augmented QA</div>
 <h1><span class="zh">Research-Paper QA：<em>RAG</em> Pipeline 與部署服務</span><span class="en">Research-Paper QA: <em>RAG</em> Pipeline &amp; Deployed Service</span></h1>
-<p class="lead"><span class="zh">輸入一篇 NLP 論文全文和一個問題，系統回傳簡短答案，加上支撐答案的原文證據片段。送去評分的證據就是 LLM 實際看到的 context，沒有另外加東西。</span><span class="en">Given a paper's full text and a question, the system returns a short answer plus the exact evidence spans that support it. The evidence submitted for scoring is exactly the context the model saw, with nothing extra added behind the scenes.</span></p>
+<p class="lead"><span class="zh">輸入一篇 NLP 論文全文和一個問題，系統回傳簡短答案，加上支撐答案的原文證據片段。送去評分的證據就是 LLM 實際看到的 context，沒有另外加東西。</span><span class="en">Given a paper's full text and a question, the system returns a short answer plus the exact evidence spans that support it. The evidence submitted for scoring is exactly the context the model saw, with nothing extra added.</span></p>
 <div class="stats">
 <div class="stat"><b>48 → <i>65</i></b><span>Answer correctness /100</span></div>
 <div class="stat"><b>0.26 → <i>0.32</i></b><span>Evidence score</span></div>

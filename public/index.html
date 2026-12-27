@@ -1082,11 +1082,7 @@ p { margin: 0; }
 }
 
 
-/* ────────────────────────────────────────
-   Additions for v2: projects with link cards,
-   research/competitions timeline, edu coursework,
-   sidebar meta, contact arrow span.
-   ──────────────────────────────────────── */
+/* ──────────── Project link cards, timelines, coursework, sidebar meta ──────────── */
 
 .muted { color: var(--ink-soft); }
 
@@ -1118,7 +1114,7 @@ p { margin: 0; }
   max-width: 60ch;
 }
 
-/* Project cards now anchors with meta + stack + arrow */
+/* Project cards: link with meta, stack, arrow */
 .proj-card {
   display: block;
   text-decoration: none;
@@ -1221,7 +1217,7 @@ p { margin: 0; }
   .comp-metrics { gap: 1.2rem; }
 }
 
-/* Contact link arrow (span instead of ::after) */
+/* Contact link arrow */
 .contact-link {
   gap: 0.6em;
 }
@@ -1231,7 +1227,7 @@ p { margin: 0; }
 }
 .contact-link:hover .arr { transform: translateX(4px); }
 
-/* Home masthead (v3) */
+/* Home masthead */
 .home{max-width:1400px;margin:0 auto;padding:calc(var(--space-unit)*3.2) calc(var(--space-unit)*1.4) calc(var(--space-unit)*2)}
 .home-kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.4rem}
 .home-name{font-size:clamp(3.2rem,10.5vw,8.5rem);line-height:.98;font-weight:400;letter-spacing:-.02em;margin:0}
@@ -1271,7 +1267,7 @@ p { margin: 0; }
 .door:hover .door-arr{transform:translateX(10px)}
 @media (max-width:780px){.home-grid{grid-template-columns:1fr;gap:calc(var(--space-unit)*1.6)}.home-facts{border-left:none;padding-left:0;border-top:1px solid var(--hairline-soft);padding-top:calc(var(--space-unit)*1.4)}.door-sub{display:none}}
 
-/* Professional sticky top section-nav (v3) */
+/* Professional sticky section nav */
 .prof-topnav{position:sticky;top:68px;z-index:35;display:flex;align-items:center;gap:.1rem;overflow-x:auto;scrollbar-width:none;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--hairline-soft);padding:0 calc(var(--space-unit)*1.4)}
 .prof-topnav::-webkit-scrollbar{display:none}
 .pt-link{display:inline-flex;align-items:baseline;gap:.45rem;padding:.85rem .8rem;font-family:var(--font-body);font-size:.95rem;color:var(--ink-muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 260ms var(--ease-out),border-color 260ms var(--ease-out)}
@@ -1483,7 +1479,7 @@ window.SITE_DATA = {
       time: { zh: "2024.09 - 2025.09", en: "Sep 2024 - Sep 2025" },
       desc: {
         zh: "研究以 ML 做 synthesis 與 floorplanning 最佳化的方法，著重 EDA 流程中的限制式最佳化與時序感知目標。",
-        en: "Explored ML-driven optimization for synthesis and floorplanning, focusing on constrained optimization and timing-aware objectives in EDA flows."
+        en: "Explored ML-driven optimization for synthesis and floorplanning, mainly constrained optimization and timing-aware objectives in EDA flows."
       },
       tags: ["EDA", "ML for Synthesis", "Floorplanning", "Timing"]
     }
@@ -1528,7 +1524,7 @@ window.SITE_DATA = {
       time: { zh: "2025.09 - 2025.11", en: "Sep 2025 - Nov 2025" },
       desc: {
         zh: "在 UIUC 交換期間參加的國際金融衍生性商品競賽。和跨國隊友在 CME 模擬交易平台上設計並執行交易策略，用資料分析輔助下單判斷。",
-        en: "An international derivatives competition I joined during my UIUC exchange. With an international team, I designed and ran trading strategies on CME's simulated platform and used data analysis to guide trading decisions."
+        en: "An international derivatives competition I joined during my UIUC exchange. With teammates from several countries, I designed and ran trading strategies on CME's simulated platform and used data analysis to guide trading decisions."
       },
       tags: ["Trading", "Microstructure", "Data Analysis"]
     }
@@ -1660,29 +1656,29 @@ window.SITE_DATA = {
     { id: "jp-2017",  date: "2017.08.03",         flag: "🇯🇵", place: { zh: "石垣島", en: "Ishigaki" }, lat: 24.40, lng: 124.14, note: { zh: "郵輪停靠的小島。", en: "A small island, a cruise stop." } },
     { id: "kr-2018",  date: "2018.08.23",         flag: "🇰🇷", place: { zh: "韓國 · 首爾近郊", en: "Korea · around Seoul" }, lat: 37.28, lng: 127.20, note: { zh: "夏天的京畿道。", en: "Gyeonggi in summer." } },
     { id: "pt-2023",  date: "2023.08.09 – 08.18", flag: "🇵🇹", place: { zh: "葡萄牙", en: "Portugal" }, lat: 39.60, lng: -8.60, note: { zh: "從波多一路南下里斯本。", en: "Porto down to Lisbon." } },
-    { id: "kr-2023",  date: "2023.11.30 – 12.03", flag: "🇰🇷", place: { zh: "首爾", en: "Seoul" }, lat: 37.57, lng: 126.98, note: { zh: "初冬的首爾。", en: "Seoul at the edge of winter." } },
+    { id: "kr-2023",  date: "2023.11.30 – 12.03", flag: "🇰🇷", place: { zh: "首爾", en: "Seoul" }, lat: 37.57, lng: 126.98, note: { zh: "初冬的首爾。", en: "Seoul in early winter." } },
     { id: "th-2024",  date: "2024.06.24 – 06.29", flag: "🇹🇭", place: { zh: "曼谷", en: "Bangkok" }, lat: 13.75, lng: 100.52, note: { zh: "街頭、河岸與夜市。", en: "Streets, the river, night markets." } },
     { id: "sh-2024",  date: "2024.08.12 – 08.16", flag: "🇨🇳", place: { zh: "上海", en: "Shanghai" }, lat: 31.23, lng: 121.47, note: { zh: "外灘與弄堂。", en: "The Bund and the old lanes." } },
-    { id: "jp-cruise", date: "2025.01.05 – 01.08", flag: "🇯🇵", place: { zh: "沖繩 · 石垣", en: "Okinawa · Ishigaki" }, lat: 26.21, lng: 127.68, note: { zh: "海風裡第一次看見新年的日出。", en: "Watching the first sunrise of the year from the deck." } },
-    { id: "kr-solo",   date: "2025.02.10 – 02.13", flag: "🇰🇷", place: { zh: "韓國 · 獨旅", en: "Korea · Solo" }, lat: 37.56, lng: 126.97, note: { zh: "第一次一個人走在陌生語言的街上。", en: "First time walking alone through a language I don't read." } },
+    { id: "jp-cruise", date: "2025.01.05 – 01.08", flag: "🇯🇵", place: { zh: "沖繩 · 石垣", en: "Okinawa · Ishigaki" }, lat: 26.21, lng: 127.68, note: { zh: "搭郵輪去沖繩和石垣島。", en: "A cruise to Okinawa and Ishigaki." } },
+    { id: "kr-solo",   date: "2025.02.10 – 02.13", flag: "🇰🇷", place: { zh: "韓國 · 獨旅", en: "Korea · Solo" }, lat: 37.56, lng: 126.97, note: { zh: "一個人去韓國。", en: "Korea on my own." } },
     { id: "camping",   date: "2025.02.28 – 03.02", flag: "🇹🇼", place: { zh: "露營", en: "Camping" }, lat: 24.2,  lng: 121.3,  note: { zh: "帳篷、星星、冷到睡不著。", en: "Tent, stars, too cold to sleep." } },
-    { id: "taichung",  date: "2025.03.16 – 03.19", flag: "🇹🇼", place: { zh: "台中", en: "Taichung" }, lat: 24.15, lng: 120.67, note: { zh: "老宅咖啡與午後陽光。", en: "Old-house cafés and slow afternoons." } },
+    { id: "taichung",  date: "2025.03.16 – 03.19", flag: "🇹🇼", place: { zh: "台中", en: "Taichung" }, lat: 24.15, lng: 120.67, note: { zh: "老宅咖啡廳。", en: "Cafés in old houses." } },
     { id: "phuquoc",   date: "2025.04.01 – 04.05", flag: "🇻🇳", place: { zh: "富國島", en: "Phú Quốc" }, lat: 10.22, lng: 103.96, note: { zh: "海水比想像中藍。", en: "The sea bluer than expected." } },
-    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市，每一餐都是散文。", en: "A city of street food; every meal reads like an essay." } },
+    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市。", en: "A city of street food." } },
     { id: "hk",        date: "2025.06.21 – 06.25", flag: "🇭🇰", place: { zh: "香港 · 澳門", en: "Hong Kong · Macau" }, lat: 22.32, lng: 114.17, note: { zh: "叮叮車、維多利亞港與大三巴。", en: "Trams, the harbor, and the Ruins of St. Paul's." } },
-    { id: "vn",        date: "2025.07.15 – 07.19", flag: "🇻🇳", place: { zh: "峴港", en: "Da Nang" }, lat: 16.05, lng: 108.21, note: { zh: "濾掛咖啡與摩托車的洪流。", en: "Drip coffee and rivers of scooters." } },
-    { id: "chicago",   date: "2025.08.13",         flag: "🇺🇸", place: { zh: "芝加哥", en: "Chicago" }, lat: 41.88, lng: -87.63, note: { zh: "降落在交換之地的第一天。", en: "Day one of the exchange." } },
-    { id: "niagara",   date: "2025.08.29 – 09.01", flag: "🇨🇦", place: { zh: "尼加拉瀑布", en: "Niagara Falls" }, lat: 43.09, lng: -79.07, note: { zh: "水聲蓋過一整天的疲累。", en: "The roar drowned out a whole day's tiredness." } },
-    { id: "sf",        date: "2025.09.19 – 09.22", flag: "🇺🇸", place: { zh: "舊金山", en: "San Francisco" }, lat: 37.77, lng: -122.42, note: { zh: "霧、橋、上坡路。", en: "Fog, bridge, uphill." } },
+    { id: "vn",        date: "2025.07.15 – 07.19", flag: "🇻🇳", place: { zh: "峴港", en: "Da Nang" }, lat: 16.05, lng: 108.21, note: { zh: "越南咖啡和滿街的機車。", en: "Vietnamese coffee and streets full of scooters." } },
+    { id: "chicago",   date: "2025.08.13",         flag: "🇺🇸", place: { zh: "芝加哥", en: "Chicago" }, lat: 41.88, lng: -87.63, note: { zh: "交換第一天，落地芝加哥。", en: "Landed in Chicago on day one of the exchange." } },
+    { id: "niagara",   date: "2025.08.29 – 09.01", flag: "🇨🇦", place: { zh: "尼加拉瀑布", en: "Niagara Falls" }, lat: 43.09, lng: -79.07, note: { zh: "從加拿大這一側看瀑布。", en: "The falls from the Canadian side." } },
+    { id: "sf",        date: "2025.09.19 – 09.22", flag: "🇺🇸", place: { zh: "舊金山", en: "San Francisco" }, lat: 37.77, lng: -122.42, note: { zh: "霧、金門大橋和很陡的上坡。", en: "Fog, the Golden Gate Bridge, and steep hills." } },
     { id: "austin",    date: "2025.10.17 – 10.20", flag: "🇺🇸", place: { zh: "奧斯丁", en: "Austin" }, lat: 30.27, lng: -97.74, note: { zh: "德州烤肉與現場音樂。", en: "Texas BBQ and live music." } },
     { id: "lv",        date: "2025.10.24 – 10.27", flag: "🇺🇸", place: { zh: "拉斯維加斯", en: "Las Vegas" }, lat: 36.17, lng: -115.14, note: { zh: "沙漠之間的霓虹。", en: "Neon in the middle of the desert." } },
-    { id: "miami",     date: "2025.11.21 – 11.24", flag: "🇺🇸", place: { zh: "邁阿密", en: "Miami" }, lat: 25.76, lng: -80.19, note: { zh: "海、南灘、夕陽。", en: "Sea, South Beach, golden hour." } },
+    { id: "miami",     date: "2025.11.21 – 11.24", flag: "🇺🇸", place: { zh: "邁阿密", en: "Miami" }, lat: 25.76, lng: -80.19, note: { zh: "南灘的海和夕陽。", en: "The beach and sunsets at South Beach." } },
     { id: "orlando",   date: "2025.11.24 – 11.28", flag: "🇺🇸", place: { zh: "奧蘭多", en: "Orlando" }, lat: 28.42, lng: -81.45, note: { zh: "主題樂園的幾天。", en: "A few days of theme parks." } },
-    { id: "nyc",       date: "2025.12.27 – 2026.01.02", flag: "🇺🇸", place: { zh: "紐約", en: "New York" }, lat: 40.71, lng: -74.00, note: { zh: "跨年在時代廣場的冷風裡。", en: "New Year's Eve in the Times Square wind." } },
+    { id: "nyc",       date: "2025.12.27 – 2026.01.02", flag: "🇺🇸", place: { zh: "紐約", en: "New York" }, lat: 40.71, lng: -74.00, note: { zh: "在時代廣場跨年，風很冷。", en: "New Year's Eve in Times Square, in a cold wind." } },
     { id: "dc",        date: "2026.01.02 – 01.04", flag: "🇺🇸", place: { zh: "華盛頓特區", en: "Washington, D.C." }, lat: 38.90, lng: -77.03, note: { zh: "博物館與國家廣場。", en: "Museums and the National Mall." } },
     { id: "nola",      date: "2026.01.07 – 01.14", flag: "🇺🇸", place: { zh: "紐奧良", en: "New Orleans" }, lat: 29.95, lng: -90.07, note: { zh: "爵士樂、法式街區、熱熱的甜甜圈。", en: "Jazz, the French Quarter, hot beignets." } },
     { id: "kr-2026",  date: "2026.06.14 – 06.19", flag: "🇰🇷", place: { zh: "首爾 · 釜山", en: "Seoul & Busan" }, lat: 36.40, lng: 128.00, note: { zh: "從首爾一路搭到釜山。", en: "Seoul down to Busan by rail." } },
-    { id: "tr-2026",  date: "2026.09", flag: "🇹🇷", place: { zh: "土耳其", en: "Turkey" }, lat: 39.00, lng: 35.00, note: { zh: "熱氣球、喚拜聲、橫跨兩洲的風。", en: "Balloons, the call to prayer, wind across two continents." } },
+    { id: "tr-2026",  date: "2026.09", flag: "🇹🇷", place: { zh: "土耳其", en: "Turkey" }, lat: 39.00, lng: 35.00, note: { zh: "熱氣球、喚拜聲，還有橫跨兩洲的城市。", en: "Hot-air balloons, the call to prayer, and a city on two continents." } },
     { id: "gz-2026",  date: "2026.12", flag: "🇨🇳", place: { zh: "廣州", en: "Guangzhou" }, lat: 23.13, lng: 113.26, note: { zh: "滑雪，然後一路吃美食。", en: "Skiing, then eating my way through the city." } }
   ],
 
@@ -2153,7 +2149,7 @@ function Professional({ lang, setView }) {
           <FadeIn>
             <h2><span className="num">09</span> {t(d.ui.section_labels.contact, lang)}</h2>
             <p className="about-body" style={{ marginBottom: "1.6rem" }}>
-              {lang === "zh" ? "想聊研究、合作或旅行，都歡迎來信。" : "I'm happy to talk about research, collaboration, or travel."}
+              {lang === "zh" ? "歡迎來聊聊你在想什麼。" : "Tell me what you're thinking about."}
             </p>
             <div className="contact-list">
               {d.profile.socials.map((s, i) => (
@@ -2335,7 +2331,7 @@ function Footprint({ lang, mapStyle }) {
             {lang === "zh" ? <>走過的<em>每一個</em>地方</> : <>Every <em>place</em> I've been</>}
           </h1>
           <p className="foot-subtitle">
-            {lang === "zh" ? "一段段短暫的停留，一張張還沒洗出來的照片。" : "Brief stops, and photos still waiting to be developed."}
+            {lang === "zh" ? "每個停下來的回憶。" : "Memories from every stop."}
           </p>
         </div>
         <div className="foot-counts">
