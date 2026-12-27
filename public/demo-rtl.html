@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · Area- and Timing-Tuned RTL Designs</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · RTL</span>
+<a class="code mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">RTL · PPA</div>
+<h1><em>Area</em> and <em>Timing</em> Tuned RTL</h1>
+<p class="lead"><span class="zh">五個 SystemVerilog 設計，評分同時看 cycle time、cycle 數和合成面積。每一版都合成並記錄，用數字決定下一步改什麼。</span><span class="en">Five SystemVerilog designs scored on cycle time, cycle count and synthesized area together. Every version was synthesized and logged, and the numbers decided what to change next.</span></p>
+<div class="stats">
+<div class="stat"><b>278,013</b><span class="zh">motion estimation 最佳分數</span><span class="en">Best motion estimation score</span></div>
+<div class="stat"><b>20 → 1</b><span class="zh">cycles</span><span class="en">Cycles</span></div>
+<div class="stat"><b>−20.6%</b><span class="zh">MIPS 面積，同 clock</span><span class="en">MIPS area, same clock</span></div>
+<div class="stat"><b>1.8</b><span class="zh">MIPS 最佳 cycle time</span><span class="en">Best MIPS cycle time</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">評分方式決定設計方向</span><span class="en">The score sets the design goals</span></h2>
+<p><span class="zh">每個設計都用 cycle time × cycles × 合成面積（或 latency × 面積）評分，所以速度和面積要一起看。我每改一版就合成一次、記下結果，下面的圖都來自這些紀錄。</span><span class="en">Each design was scored on cycle time × cycles × synthesized area (or latency × area), so speed and size had to be traded together. I synthesized every version and logged the result; the charts below come from those logs.</span></p>
+<h2><span class="num">02</span><span class="zh">Motion estimation：從 20 個 cycle 到 1 個</span><span class="en">Motion estimation: from 20 cycles to one</span></h2>
+<figure class="chart">
+<img src="uploads/rtl-hw4-score.svg" alt="HW4 score by version on a log scale" loading="lazy" />
+<figcaption><span class="zh">每個版本最好的一組分數（對數軸）；第 8 版改成單一 cycle</span><span class="en">Best score of each version, log scale; version 08 is the switch to one cycle</span></figcaption>
+</figure>
+<div class="flow"><span class="st">20 cycles</span><span class="ar">→</span><span class="st">10 cycles</span><span class="ar">→</span><span class="st"><span class="zh">register 移到 datapath 中間</span><span class="en">registers mid-datapath</span></span><span class="ar">→</span><span class="st">1 cycle</span><span class="ar">→</span><span class="st"><span class="zh">2's complement 取絕對值</span><span class="en">2's complement |a−b|</span></span><span class="ar">→</span><span class="st"><span class="zh">加法移到 register 前</span><span class="en">partial sums before the register</span></span></div>
+<p class="small"><span class="zh">分數從約 2,410 萬降到 278,013；28 格 shift buffer 取代整個搜尋區，面積從約 15 萬降到約 8 萬</span><span class="en">Score from about 24.1 million to 278,013; a 28-entry shift buffer replaced the full search area, cutting area from about 150,000 to about 80,000</span></p>
+<h2><span class="num">03</span><span class="zh">MIPS：三級 pipeline，每級砍欄位</span><span class="en">MIPS: three stages, fields trimmed at each</span></h2>
+<figure class="chart">
+<img src="uploads/rtl-hw5-pipeline.svg" alt="Three-stage MIPS pipeline" loading="lazy" />
+<figcaption><span class="zh">每一級只往下傳後面用得到的指令欄位</span><span class="en">Each stage passes on only the instruction fields later stages use</span></figcaption>
+</figure>
+<figure class="chart">
+<img src="uploads/rtl-hw5-sweep.svg" alt="HW5 cycle-time sweep of the final version" loading="lazy" />
+<figcaption><span class="zh">最終版的 cycle time 掃描：clock 越緊面積越大，但分數一路改善到 1.8，1.7 timing 不過</span><span class="en">Cycle-time sweep of the final version: a tighter clock needs more area, but the score improved down to 1.8; 1.7 failed timing</span></figcaption>
+</figure>
+<h2><span class="num">04</span><span class="zh">每一版學到的事</span><span class="en">What each change taught me</span></h2>
+<details class="step" open>
+<summary><span class="n">1</span><span class="zh">加 pipeline 反而變差</span><span class="en">Adding pipeline stages made it worse</span></summary>
+<div class="body"><span class="zh">Motion estimation 多切一級，cycle time 從 7.9 降到 5.5，但 cycle 數從 10 變 20：5.5 × 20 = 110 比 7.9 × 10 = 79 還大。分數是三個數相乘，要一起看。</span><span class="en">Splitting motion estimation into more stages cut the cycle time from 7.9 to 5.5 but doubled the cycles to 20: 5.5 × 20 = 110 is worse than 7.9 × 10 = 79. The score multiplies all three, so they have to be weighed together.</span></div>
+</details>
+<details class="step">
+<summary><span class="n">2</span><span class="zh">兩級時間要平均</span><span class="en">Balance the stages</span></summary>
+<div class="body"><span class="zh">Critical path 在 register 後面的大加法，我把部分加法搬到 register 前面。bits 變寬、面積變大，但 cycle time 降到 3.6，分數最好。</span><span class="en">The critical path sat in the large additions after the register, so I moved partial sums in front of it. Wider registers cost area, but the cycle time fell to 3.6 and the score was the best.</span></div>
+</details>
+<details class="step">
+<summary><span class="n">3</span><span class="zh">每個 bit 都要付面積</span><span class="en">Every carried bit costs area</span></summary>
+<div class="body"><span class="zh">MIPS 每一級都帶著整條指令。只傳後面用得到的欄位：Rs、Rt 只要 3 bits，opcode 檢查完只留 1 bit。同樣 clock 下面積從 38,992 降到 30,979。</span><span class="en">The MIPS pipeline carried the whole instruction through every stage. Passing on only the fields later stages need (3 bits for Rs and Rt, 1 opcode bit after the error check) cut area from 38,992 to 30,979 at the same clock.</span></div>
+</details>
+<details class="step">
+<summary><span class="n">4</span><span class="zh">複製邏輯換 latency</span><span class="en">Copying logic to cut latency</span></summary>
+<div class="body"><span class="zh">Online test 一次檢查更多點：從每 cycle 1 點到 4 × 3 點，latency 從 15,526 降到 2,261，面積從約 3.4 萬漲到 13.3 萬，乘積最低。</span><span class="en">The online-test design checked more points per cycle, from 1 up to 4 × 3. Latency fell from 15,526 to 2,261 while area grew from about 34,000 to 133,000, giving the lowest product.</span></div>
+</details>
+<div class="tags"><span class="tag">SystemVerilog</span><span class="tag">Synthesis</span><span class="tag">PPA</span><span class="tag">Pipeline</span><span class="tag">FSM</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>
