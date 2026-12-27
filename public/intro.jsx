@@ -66,7 +66,7 @@ function Intro({ onDone }) {
           <div className="in-stage">
             <div className="in-avatar-wrap in-pop">
               <svg className="in-avatar-ring" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="48" stroke="#E15A5A" strokeWidth="1.6" strokeDasharray="6 8"/></svg>
-              <div className="in-avatar"><img src="uploads/Made with FlexClip AI-2026-08-25T140009.png" alt="" /></div>
+              <div className="in-avatar"><img src="uploads/portrait-illustration.png" alt="" /></div>
             </div>
             {[[Ico.camera, "6vmin", "7vmin", null], [Ico.chip, null, "9vmin", "6vmin"], [Ico.plane, "8vmin", "38vmin", null], [Ico.timeline, null, "36vmin", "7vmin"]].map((c, i) => (
               <span key={i} className="in-scatter in-pop" style={{ left: c[1] || "auto", right: c[3] || "auto", top: c[2], animationDelay: 380 + i * 80 + "ms" }}>{c[0]}</span>
