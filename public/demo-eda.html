@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · EDA Algorithms in C++</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · EDA</span>
+<a class="code mono" href="https://github.com/kiwii424/EDA-Algorithms" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">EDA · C++</div>
+<h1>EDA <em>Algorithms</em> in C++</h1>
+<p class="lead"><span class="zh">用 C++ 從頭實作四個 EDA 核心演算法：邏輯表示（BDD）、電路分割（FM）、繞線（A*）和測試產生（SAT-based ATPG）。</span><span class="en">Four core EDA algorithms implemented in C++ from scratch: logic representation (BDD), circuit partitioning (FM), routing (A*) and test generation (SAT-based ATPG).</span></p>
+<div class="stats">
+<div class="stat"><b>0.19 s</b><span class="zh">85,013 個 cell 的 FM</span><span class="en">FM on 85,013 cells</span></div>
+<div class="stat"><b>39</b><span class="zh">最大輸入的 cut</span><span class="en">Cut on the largest input</span></div>
+<div class="stat"><b>16 / 16</b><span class="zh">合成測資繞通的 net</span><span class="en">Nets routed, synthetic case</span></div>
+<div class="stat"><b>10 / 10</b><span class="zh">可測路徑</span><span class="en">Paths tested</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">四個演算法</span><span class="en">Four algorithms</span></h2>
+<table>
+<thead><tr><th><span class="zh">問題</span><span class="en">Problem</span></th><th><span class="zh">我實作的</span><span class="en">What I implemented</span></th><th><span class="zh">結果</span><span class="en">Result</span></th></tr></thead>
+<tbody>
+<tr><td>BDD</td><td><span class="zh">ROBDD 建構與 unique table，比較不同變數順序的大小</span><span class="en">ROBDD construction with a unique table; size under each variable order</span></td><td><span class="zh">4 個公開案例都和參考答案一致</span><span class="en">Matches the reference on all 4 public cases</span></td></tr>
+<tr class="hi"><td><span class="zh">分割</span><span class="en">Partitioning</span></td><td><span class="zh">Fiduccia-Mattheyses 二分割，gain bucket、45 到 55% 平衡</span><span class="en">Fiduccia-Mattheyses bisection with gain buckets, 45 to 55% balance</span></td><td><span class="zh">85,013 個 cell，0.19 秒內 cut 39（hMETIS 18）</span><span class="en">85,013 cells, cut 39 within 0.19 s (hMETIS 18)</span></td></tr>
+<tr><td><span class="zh">繞線</span><span class="en">Routing</span></td><td><span class="zh">雙層 g-cell grid 上的循序 A* global router</span><span class="en">Sequential A* global router on a two-layer g-cell grid</span></td><td><span class="zh">16 條 net 全部繞通，約 2 ms</span><span class="en">All 16 nets routed in about 2 ms</span></td></tr>
+<tr><td>ATPG</td><td><span class="zh">SAT-based path-delay ATPG 的 robust / non-robust 限制式</span><span class="en">Robust and non-robust constraints for SAT-based path-delay ATPG</span></td><td><span class="zh">c17、s27 上 10 條路徑都找到測試</span><span class="en">Tests found for all 10 paths on c17 and s27</span></td></tr>
+</tbody>
+</table>
+<h2><span class="num">02</span><span class="zh">FM 分割：每一輪的 cut</span><span class="en">FM partitioning: cut after each pass</span></h2>
+<figure class="chart">
+<img src="uploads/eda-fm-passes.png" alt="Cut size after each FM pass on the two large inputs, with hMETIS as a dashed line" loading="lazy" />
+<figcaption><span class="zh">兩個大型輸入每一輪 FM 後的 cut；虛線是同輸入的 hMETIS</span><span class="en">Cut after each FM pass on the two large inputs; the dashed line is hMETIS on the same input</span></figcaption>
+</figure>
+<h2><span class="num">03</span><span class="zh">A* 繞線結果</span><span class="en">A* routing result</span></h2>
+<figure class="chart">
+<img src="uploads/eda-gr-routes.png" alt="Routed nets on a 16-net synthetic case, M1 in blue and M2 in orange" loading="lazy" />
+<figcaption><span class="zh">16 條 net 的合成測資：藍色 M1（垂直）、橘色 M2（水平）、紅叉是超過容量的邊</span><span class="en">16-net synthetic case: blue is M1 (vertical), orange is M2 (horizontal), red crosses mark edges over capacity</span></figcaption>
+</figure>
+<h2><span class="num">04</span><span class="zh">Path-delay ATPG：robust 與 non-robust</span><span class="en">Path-delay ATPG: robust vs non-robust</span></h2>
+<figure class="chart">
+<img src="uploads/eda-atpg-c17.svg" alt="c17 target path with robust and non-robust tests" loading="lazy" />
+<figcaption><span class="zh">c17 的一條目標路徑：藍色是路徑，橘色是 off-input 在兩個 time frame 的值</span><span class="en">One c17 target path: blue is the path, orange the off-inputs with their frame 0 and frame 1 values</span></figcaption>
+</figure>
+<p class="small"><span class="zh">差別在 g2：robust 測試要它兩個 frame 都是 1，這樣側邊輸入的 glitch 不會蓋掉 transition；non-robust 只要求第二個 frame</span><span class="en">The difference is g2: the robust test holds it at 1 in both frames, so a glitch on that side input cannot mask the transition; the non-robust test only requires frame 1</span></p>
+<div class="tags"><span class="tag">C++</span><span class="tag">FM Partitioning</span><span class="tag">A* Routing</span><span class="tag">SAT</span><span class="tag">ATPG</span><span class="tag">BDD</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/EDA-Algorithms" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>

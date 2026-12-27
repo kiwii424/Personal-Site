@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · Node Classification with GATv2</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · GNN</span>
+<a class="code mono" href="https://github.com/kiwii424/Machine-Learning/tree/main/HW5_Node-Classification-with-GNN" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">GNN · Node Classification</div>
+<h1>Node Classification with <em>GATv2</em></h1>
+<p class="lead"><span class="zh">在 3,755 個節點、12,650 條邊的圖上做 47 類節點分類，用兩層 GATv2 的 attention 決定每個鄰居的權重。</span><span class="en">47-class node classification on a graph of 3,755 nodes and 12,650 edges, with a two-layer GATv2 weighting each neighbor by attention.</span></p>
+<div class="stats">
+<div class="stat"><b>0.693</b><span class="zh">Validation accuracy</span><span class="en">Validation accuracy</span></div>
+<div class="stat"><b>47</b><span class="zh">類別</span><span class="en">Classes</span></div>
+<div class="stat"><b>2,755</b><span class="zh">有標籤的節點</span><span class="en">Labeled nodes</span></div>
+<div class="stat"><b>1,433</b><span class="zh">特徵維度</span><span class="en">Feature dims</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">模型</span><span class="en">Model</span></h2>
+<div class="flow"><span class="st">1,433-d features + noise</span><span class="ar">→</span><span class="st">GATv2 · 4 heads · 64</span><span class="ar">→</span><span class="st">ELU · dropout 0.5</span><span class="ar">→</span><span class="st">GATv2 · 1 head</span><span class="ar">→</span><span class="st">47 classes</span></div>
+<table>
+<thead><tr><th><span class="zh">訓練設定</span><span class="en">Training</span></th><th><span class="zh">內容</span><span class="en">Setting</span></th></tr></thead>
+<tbody>
+<tr><td><span class="zh">資料增強</span><span class="en">Augmentation</span></td><td><span class="zh">特徵加 Gaussian noise（std 0.01），validation accuracy 提升超過 1%</span><span class="en">Gaussian noise on features (std 0.01), over 1% higher validation accuracy</span></td></tr>
+<tr><td><span class="zh">精度</span><span class="en">Precision</span></td><td>Mixed precision (AMP + GradScaler)</td></tr>
+<tr><td><span class="zh">正則化</span><span class="en">Regularization</span></td><td>Dropout 0.5 · weight decay 5e-4 · label smoothing 0.1</td></tr>
+<tr><td><span class="zh">排程</span><span class="en">Schedule</span></td><td>AdamW · ReduceLROnPlateau · early stopping (patience 20)</td></tr>
+</tbody>
+</table>
+<p class="small"><span class="zh">也試過 3 層 GIN，GATv2 的 validation accuracy 較高</span><span class="en">A 3-layer GIN was also tried; GATv2 scored higher on validation</span></p>
+<h2><span class="num">02</span><span class="zh">訓練曲線</span><span class="en">Training curve</span></h2>
+<figure class="chart">
+<img src="uploads/gatv2-loss.png" alt="GATv2 train and validation loss per epoch" loading="lazy" />
+<figcaption><span class="zh">GATv2 每個 epoch 的 train 與 validation loss，第 48 個 epoch early stop</span><span class="en">GATv2 train and validation loss per epoch, early stop at epoch 48</span></figcaption>
+</figure>
+<div class="tags"><span class="tag">PyTorch Geometric</span><span class="tag">GATv2</span><span class="tag">GIN</span><span class="tag">AMP</span><span class="tag">Label Smoothing</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/Machine-Learning/tree/main/HW5_Node-Classification-with-GNN" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>

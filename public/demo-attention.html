@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · CUDA Attention Kernel Ladder</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · CUDA</span>
+<a class="code mono" href="https://github.com/kiwii424/LLM-Inference-Optimization" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">CUDA · LLM Inference</div>
+<h1>CUDA <em>Attention</em> Kernel</h1>
+<p class="lead"><span class="zh">從 naive 版本開始，把 attention kernel 寫了七次，一路做到 FlashAttention 式的 online softmax；再量 Llama-3.2-1B 在不同量化下的速度和準確率。</span><span class="en">An attention kernel written seven times, from a naive version to FlashAttention-style online softmax, plus speed and accuracy measurements of Llama-3.2-1B under quantization.</span></p>
+<div class="stats">
+<div class="stat"><b>2.65×</b><span class="zh">v5 相對 v0 · 40 種 shape</span><span class="en">v5 over v0 · 40 shapes</span></div>
+<div class="stat"><b>7</b><span class="zh">kernel 版本</span><span class="en">Kernel versions</span></div>
+<div class="stat"><b>0.906 ms</b><span class="zh">torch SDPA · s8192</span><span class="en">torch SDPA · s8192</span></div>
+<div class="stat"><b>−1.1 pt</b><span class="zh">int8 準確率</span><span class="en">int8 accuracy</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">延遲隨序列長度的變化</span><span class="en">Latency against sequence length</span></h2>
+<figure class="chart">
+<img src="uploads/attention-ladder.png" alt="p50 latency against sequence length for kernels v0 to v6 and torch SDPA" loading="lazy" />
+<figcaption><span class="zh">每個版本與 torch SDPA 的 p50 延遲 · b1 h8 d64 fp16 · RTX 4090</span><span class="en">p50 latency of every version and torch SDPA · b1 h8 d64 fp16 · RTX 4090</span></figcaption>
+</figure>
+<h2><span class="num">02</span><span class="zh">七個版本，各拿掉一個瓶頸</span><span class="en">Seven versions, one bottleneck each</span></h2>
+<table>
+<thead><tr><th><span class="zh">版本</span><span class="en">Version</span></th><th><span class="zh">改了什麼</span><span class="en">Change</span></th><th><span class="zh">相對 v0</span><span class="en">vs v0</span></th></tr></thead>
+<tbody>
+<tr><td>v0</td><td><span class="zh">三個 kernel，score matrix 寫回 HBM</span><span class="en">Three kernels, score matrix in HBM</span></td><td><span class="zh">1.00×</span><span class="en">1.00×</span></td></tr>
+<tr><td>v1</td><td><span class="zh">單一 fused kernel、coalesced load</span><span class="en">One fused kernel, coalesced loads</span></td><td><span class="zh">比 v0 慢</span><span class="en">slower than v0</span></td></tr>
+<tr><td>v2</td><td><span class="zh">K/V tile 放 shared memory</span><span class="en">K/V tiles in shared memory</span></td><td><span class="zh">1.17×</span><span class="en">1.17×</span></td></tr>
+<tr><td>v3</td><td><span class="zh">Online softmax，單次掃過</span><span class="en">Online softmax, single pass</span></td><td><span class="zh">1.78×</span><span class="en">1.78×</span></td></tr>
+<tr><td>v4</td><td><span class="zh">16-byte 向量 load、smem padding</span><span class="en">16-byte vector loads, smem padding</span></td><td><span class="zh">2.10×</span><span class="en">2.10×</span></td></tr>
+<tr class="hi"><td>v5</td><td><span class="zh">Warp shuffle 歸約、cp.async 雙緩衝</span><span class="en">Warp-shuffle reductions, cp.async double buffering</span></td><td><span class="zh">2.65×</span><span class="en">2.65×</span></td></tr>
+<tr><td>v6</td><td><span class="zh">Tensor core 算 QKᵀ（WMMA）</span><span class="en">Tensor-core QKᵀ (WMMA)</span></td><td><span class="zh">s8192 時 2.2×</span><span class="en">2.2× at s8192</span></td></tr>
+</tbody>
+</table>
+<p class="small"><span class="zh">幾何平均加速，40 種 shape；每個版本都通過 fp64 參考的正確性檢查</span><span class="en">Geomean speedup over 40 shapes; every version passed the fp64-reference correctness check</span></p>
+<h2><span class="num">03</span><span class="zh">Llama-3.2-1B 量化</span><span class="en">Llama-3.2-1B quantization</span></h2>
+<table>
+<thead><tr><th><span class="zh">權重</span><span class="en">Weights</span></th><th><span class="zh">準確率</span><span class="en">Accuracy</span></th><th><span class="zh">Decode 速度</span><span class="en">Decode</span></th><th><span class="zh">顯存峰值</span><span class="en">Peak VRAM</span></th></tr></thead>
+<tbody>
+<tr class="hi"><td>bf16</td><td>61.56%</td><td>81.24 tok/s</td><td>2.32 GiB</td></tr>
+<tr><td>int8</td><td>60.44%</td><td>20.70 tok/s</td><td>1.41 GiB</td></tr>
+<tr><td>nf4</td><td>55.22%</td><td>60.04 tok/s</td><td>1.04 GiB</td></tr>
+</tbody>
+</table>
+<p class="small"><span class="zh">A100 80GB · batch 1 · 900 題病理選擇題</span><span class="en">A100 80GB · batch 1 · 900-question pathology multiple choice</span></p>
+<div class="tags"><span class="tag">CUDA</span><span class="tag">FlashAttention</span><span class="tag">Online Softmax</span><span class="tag">cp.async</span><span class="tag">WMMA</span><span class="tag">Llama-3.2-1B</span><span class="tag">bitsandbytes</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/LLM-Inference-Optimization" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>
