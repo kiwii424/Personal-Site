@@ -22,13 +22,13 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 </header>
 <main class="wrap">
 <a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
-<div class="eyebrow">Conditional Diffusion · Ranked 1st</div>
+<div class="eyebrow">Conditional Diffusion · 1st on FID</div>
 <h1><span class="zh">從零實作的 <em>Conditional EDM</em> 擴散模型</span><span class="en"><em>Conditional EDM</em> Diffusion, Built from Scratch</span></h1>
 <p class="lead"><span class="zh">64×64、以 CLIP 為條件的「動物 × 物件」圖像生成。UNet、EDM preconditioning、Heun sampler、訓練迴圈與 EMA 都是自己寫的，沒有用預訓練生成權重或現成的 diffusion 套件；frozen CLIP ViT-B/32 只用於條件與評分。</span><span class="en">64×64 image generation conditioned on (animal, object) prompts via CLIP. The UNet, EDM preconditioning, Heun sampler, training loop, and EMA are all hand-written, with no pretrained generative weights or diffusion libraries. A frozen CLIP ViT-B/32 is used only for conditioning and scoring.</span></p>
 <div class="stats">
 <div class="stat"><b><i>27.88</i></b><span>FID ↓ (baseline ≤ 49.25)</span></div>
 <div class="stat"><b><i>0.2800</i></b><span>CLIP-T ↑ (baseline ≥ 0.2703)</span></div>
-<div class="stat"><b>#1</b><span class="zh">評測排名</span><span class="en">Leaderboard rank</span></div>
+<div class="stat"><b>#1</b><span class="zh">FID 排名</span><span class="en">FID rank</span></div>
 <div class="stat"><b>~54M</b><span class="zh">UNet 參數</span><span class="en">UNet params</span></div>
 <div class="stat"><b>2,000</b><span class="zh">提交影像（100 組 × 20）</span><span class="en">Images (100 pairs × 20)</span></div>
 </div>
@@ -78,7 +78,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <tr><td>Memorization</td><td><span class="zh">最小 cosine 距離 0.051 · 0/2,000 低於門檻 0.02</span><span class="en">min cosine distance 0.051 · 0/2,000 below the 0.02 threshold</span></td><td>-</td></tr>
 </tbody>
 </table>
-<p><span class="zh">兩項指標都超過最強參考 baseline，提交排名第 1。最近鄰稽核確認輸出不是訓練影像的複製。</span><span class="en">Both metrics clear the strongest reference baseline; the submission ranked 1st. A nearest-neighbour audit confirms the outputs are not near-duplicates of training images.</span></p>
+<p><span class="zh">兩項指標都超過最強參考 baseline，FID 排名第 1。最近鄰稽核確認輸出不是訓練影像的複製。</span><span class="en">Both metrics clear the strongest reference baseline; the submission ranked 1st on FID. A nearest-neighbour audit confirms the outputs are not near-duplicates of training images.</span></p>
 <div class="tags"><span class="tag">Diffusion from scratch</span><span class="tag">EDM / Karras</span><span class="tag">CFG</span><span class="tag">Heun sampler</span><span class="tag">FID-aware selection</span><span class="tag">PyTorch</span></div>
 <div class="foot">
 <a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>

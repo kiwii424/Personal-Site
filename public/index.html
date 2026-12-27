@@ -1506,12 +1506,12 @@ window.SITE_DATA = {
 
   competitions: [
     {
-      title: "ICCAD 2025 CAD Contest Problem C: Incremental Placement Optimization (NVIDIA)",
+      title: "ICCAD 2025 CAD Contest Problem C: Incremental Placement Optimization Beyond Detailed Placement (NVIDIA)",
       time: { zh: "2025.01 - 2025.10", en: "Jan 2025 - Oct 2025" },
       award: { zh: "全球第 8 名", en: "Ranked 8th worldwide" },
       desc: {
-        zh: "指導教授：劉建男。規劃 7nm（ASAP7）incremental placement 流程，涵蓋 14 個 benchmark，整合 Abacus legalization、FLUTE/Elmore RC delay 模型與 OpenTimer STA（以 OpenROAD 驗證）。我負責用 agglomerative hierarchical clustering 做 high-fanout buffer insertion，搭配隊友的 dynamic programming 階段，整體流程在 aes_cipher_top 上讓 Total Negative Slack 減少 67.78%、Half-Perimeter Wirelength 減少 1.99%、功耗減少 2.0%。另外用 CUDA GPU kernel 加速每輪的 delay 重估，並把 hyperplane 層級的 dynamic programming 狀態轉移分到多個 thread 平行執行（8 個 CPU thread 最多加速 32.79%）。這套程式碼後來由實驗室研究生沿用。",
-        en: "Advisor: Prof. Chien-Nan Jimmy Liu. Planned the 7nm (ASAP7) incremental placement pipeline across 14 benchmarks, integrating Abacus legalization, FLUTE/Elmore RC delay modeling, and OpenTimer STA (verified in OpenROAD). I owned high-fanout buffer insertion via agglomerative hierarchical clustering; together with my teammates' dynamic programming stage, the combined flow cut Total Negative Slack by 67.78%, Half-Perimeter Wirelength by 1.99%, and power by 2.0% on aes_cipher_top. I also accelerated per-iteration delay re-estimation with a CUDA GPU kernel and parallelized hyperplane-level dynamic programming state transitions across threads (up to 32.79% speedup on 8 CPU threads). Graduate researchers in the lab later adopted the codebase."
+        zh: "指導教授：劉建男。題目是在 detailed placement 之後，同時做 gate sizing、buffer 插入與 cell 搬移，改善 timing 並兼顧功耗與 wirelength。我規劃 7nm（ASAP7）incremental placement 流程，涵蓋 14 個 benchmark，整合 Abacus legalization、FLUTE/Elmore RC delay 模型與 OpenTimer STA（以 OpenROAD 驗證）。我負責用 agglomerative hierarchical clustering 做 high-fanout buffer insertion，搭配隊友的 dynamic programming 階段，整體流程在 aes_cipher_top 上讓 Total Negative Slack 減少 67.78%、Half-Perimeter Wirelength 減少 1.99%、功耗減少 2.0%。另外用 CUDA GPU kernel 加速每輪的 delay 重估，並把 hyperplane 層級的 dynamic programming 狀態轉移分到多個 thread 平行執行（8 個 CPU thread 最多加速 32.79%）。這套程式碼後來由實驗室研究生沿用。",
+        en: "Advisor: Prof. Chien-Nan Jimmy Liu. The problem: after detailed placement, improve timing while keeping power and wirelength in check by sizing gates, inserting buffers and relocating cells together. Planned the 7nm (ASAP7) incremental placement pipeline across 14 benchmarks, integrating Abacus legalization, FLUTE/Elmore RC delay modeling, and OpenTimer STA (verified in OpenROAD). I owned high-fanout buffer insertion via agglomerative hierarchical clustering; together with my teammates' dynamic programming stage, the combined flow cut Total Negative Slack by 67.78%, Half-Perimeter Wirelength by 1.99%, and power by 2.0% on aes_cipher_top. I also accelerated per-iteration delay re-estimation with a CUDA GPU kernel and parallelized hyperplane-level dynamic programming state transitions across threads (up to 32.79% speedup on 8 CPU threads). Graduate researchers in the lab later adopted the codebase."
       },
       metrics: [
         { label: "TNS", value: "+67.78%" },
@@ -1551,7 +1551,8 @@ window.SITE_DATA = {
         zh: "經過 7 個版本迭代，實作 FlashAttention 式的 CUDA attention kernel，在 40 種 shape 上相對 naive 版本達到 2.65× 幾何平均加速；另外建立考量準確率的 Llama-3.2-1B 推論 benchmark。",
         en: "Built FlashAttention-style CUDA attention kernels across 7 iterations, reaching a 2.65× geomean speedup over naive across 40 shapes, and set up accuracy-aware Llama-3.2-1B inference benchmarks."
       },
-      tags: ["CUDA", "Attention", "LLM Inference"]
+      tags: ["CUDA", "Attention", "LLM Inference"],
+      link: "https://github.com/kiwii424/LLM-Inference-Optimization"
     },
     {
       title: "OpenROAD QoR Explorer",
@@ -1566,12 +1567,23 @@ window.SITE_DATA = {
       demo: "demo-openroad.html"
     },
     {
+      title: "EDA Algorithms in C++: Partitioning, Routing, ATPG",
+      time: "2025",
+      stack: "C++ · FM · A* · SAT · BDD",
+      desc: {
+        zh: "用 C++ 實作四個 EDA 演算法：ROBDD 建構、Fiduccia-Mattheyses 二分割（gain bucket、45 到 55% 平衡）、雙層 g-cell grid 上的 A* global routing，以及 SAT-based path-delay ATPG 的 robust 與 non-robust 限制式。在 85,013 個 cell 的 netlist 上，FM 不到 0.2 秒找到合法的二分割，cut 為 39。",
+        en: "Four EDA algorithms in C++: ROBDD construction, Fiduccia-Mattheyses bisection with gain buckets and 45 to 55% balance, A* global routing on a two-layer g-cell grid, and robust and non-robust constraints for SAT-based path-delay ATPG. On an 85,013-cell netlist the FM partitioner finds a legal bisection with a cut of 39 in under 0.2 s."
+      },
+      tags: ["EDA", "C++", "Partitioning", "Routing"],
+      link: "https://github.com/kiwii424/EDA-Algorithms"
+    },
+    {
       title: "CUDA Acceleration of CNN Forward Convolution (ECE 408, UIUC)",
       time: "2025",
       stack: "CUDA C/C++ · GPU Profiling",
       desc: {
-        zh: "先 profile CNN 前向卷積的 kernel，找出記憶體頻寬瓶頸，再套用 kernel fusion、shared-memory tiling、pinned memory、多 stream 非同步傳輸與 Tensor Cores，執行時間減少 47.9%（從 73.85 ms 降到 38.49 ms）。",
-        en: "Profiled CNN forward convolution kernels to diagnose memory-bandwidth bottlenecks, then applied kernel fusion, shared-memory tiling, pinned memory, multi-stream async transfers, and Tensor Cores, cutting runtime by 47.9% (73.85 ms to 38.49 ms)."
+        zh: "先 profile CNN 前向卷積的 kernel，找出記憶體頻寬瓶頸，再套用 kernel fusion、shared-memory tiling、pinned memory、多 stream 非同步傳輸與 Tensor Cores，執行時間減少 47.8%（從 73.76 ms 降到 38.49 ms）。",
+        en: "Profiled CNN forward convolution kernels to diagnose memory-bandwidth bottlenecks, then applied kernel fusion, shared-memory tiling, pinned memory, multi-stream async transfers, and Tensor Cores, cutting runtime by 47.8% (73.76 ms to 38.49 ms)."
       },
       tags: ["CUDA", "Kernel Fusion", "Tiling", "Profiling"],
       link: "https://github.com/kiwii424/Applied-Parallel-Programming/tree/main/Project",
@@ -1585,15 +1597,38 @@ window.SITE_DATA = {
         zh: "用 SystemVerilog 設計 datapath，計算 I·Iᵀ、逐列的 average-threshold activation 與矩陣-向量輸出；乘法器做 pipeline，對稱的乘積矩陣只存一半。",
         en: "Designed a SystemVerilog datapath for I·Iᵀ, row-wise average-threshold activation, and matrix-vector output; pipelined the multipliers and stored only half of the symmetric product matrix."
       },
-      tags: ["RTL", "SystemVerilog", "Attention"]
+      tags: ["RTL", "SystemVerilog", "Attention"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/final_dcsformer"
+    },
+    {
+      title: "Area- and Timing-Tuned RTL Designs",
+      time: "2024",
+      stack: "SystemVerilog · Synthesis",
+      desc: {
+        zh: "五個用 cycle time × cycles × 面積評分的 SystemVerilog 設計，每版都記錄合成結果。Motion estimation 從 20 個 cycle 改成單一 cycle，register 放在 datapath 中間、搜尋區換成 28 格 shift buffer，分數從約 2,410 萬降到 278,013；三級 pipeline 的 MIPS 子集在每一級砍掉用不到的指令欄位，同樣 clock 下面積從 38,992 降到 30,979。",
+        en: "Five SystemVerilog designs scored on cycle time × cycles × area, with synthesis results logged for every version. Motion estimation went from 20 cycles to one, with the registers moved into the middle of the datapath and a 28-entry shift buffer, cutting the score from about 24.1 million to 278,013. A three-stage pipelined MIPS subset drops unused instruction fields at every stage, cutting area from 38,992 to 30,979 at the same clock."
+      },
+      tags: ["RTL", "SystemVerilog", "PPA", "Pipeline"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems"
+    },
+    {
+      title: "FIR Filter Accelerator on a Zynq FPGA",
+      time: "2024",
+      stack: "Vivado · PYNQ-Z2 (Zynq xc7z020) · AXI DMA · Python",
+      desc: {
+        zh: "在 PYNQ-Z2 板上用 Vivado block design 把 FIR filter 放進 programmable logic，資料經 AXI DMA 進出，由板上 ARM 核心的 Python notebook 驅動。同一組訊號，硬體濾波比 SciPy 軟體濾波快 22.9 倍。",
+        en: "A Vivado block design on a PYNQ-Z2 board that puts an FIR filter in programmable logic, with data moved by AXI DMA and driven from a Python notebook on the board's ARM core. On the same signal, the hardware filter ran 22.9x faster than SciPy."
+      },
+      tags: ["FPGA", "HW/SW Co-design", "Zynq", "AXI"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/labs/lab09_fpga_fir"
     },
     {
       title: "Conditional EDM Diffusion from Scratch",
       time: "2026",
       stack: "PyTorch · EDM / Karras · CLIP · CFG · Heun Sampler",
       desc: {
-        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自己實作，沒有用任何預訓練生成權重。用多組 guidance oversample 再做 FID-aware 挑選，得到 FID 27.88 / CLIP-T 0.2800，兩項都超過最強 baseline，評測排名第 1。",
-        en: "Conditional diffusion built from scratch: the ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA are all hand-implemented, with no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, which beat the strongest baseline on both metrics and ranked 1st."
+        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自己實作，沒有用任何預訓練生成權重。用多組 guidance oversample 再做 FID-aware 挑選，得到 FID 27.88 / CLIP-T 0.2800，兩項都超過最強參考 baseline，FID 排名第 1。",
+        en: "Conditional diffusion built from scratch: the ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA are all hand-implemented, with no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, which beat the strongest reference baseline on both metrics and ranked 1st on FID."
       },
       tags: ["Diffusion", "EDM", "CFG", "PyTorch"],
       link: "https://github.com/kiwii424/Generative-Artificial-Intelligence/tree/main/06-conditional-edm-image-generation",
@@ -1613,14 +1648,14 @@ window.SITE_DATA = {
     },
     {
       title: "Node Classification with GATv2",
-      time: "2025",
-      stack: "Python · PyTorch · GATv2 · GNN",
+      time: "2024",
+      stack: "Python · PyTorch Geometric · GATv2 · GIN",
       desc: {
-        zh: "建立並調校 GATv2 pipeline，用於社群圖的多類別節點分類。透過 noise injection、AMP、regularization 與 mixed-precision 訓練，accuracy 比 baseline 高 4.2 個百分點。",
-        en: "Built and tuned a GATv2 pipeline for multi-class node classification on a social graph. Noise injection, AMP, regularization, and mixed-precision training raised accuracy 4.2 points over baseline."
+        zh: "用兩層 GATv2（4 heads、hidden 64）在 3,755 個節點的圖上做 47 類節點分類，並和 GIN 比較。加入特徵雜訊、dropout、weight decay、label smoothing 與 mixed-precision 訓練，最佳 validation accuracy 0.693。",
+        en: "Two-layer GATv2 (4 heads, hidden 64) for 47-class node classification on a 3,755-node graph, compared against GIN. Feature noise, dropout, weight decay, label smoothing and mixed-precision training reached a best validation accuracy of 0.693."
       },
       tags: ["GNN", "GATv2", "PyTorch"],
-      link: "https://github.com/kiwii424/Generative-Artificial-Intelligence"
+      link: "https://github.com/kiwii424/Machine-Learning/tree/main/HW5_Node-Classification-with-GNN"
     }
   ],
 
