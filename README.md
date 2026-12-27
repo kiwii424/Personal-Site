@@ -2,6 +2,8 @@
 
 My personal website: one page with four views (home, resume, footprints, more me), in English and Chinese, plus a demo page for each of four projects.
 
+Visit it at **[meredithhuang.com](https://meredithhuang.com)**.
+
 ## What is on it
 
 | View | What it shows |
@@ -22,7 +24,7 @@ Project demo pages, linked from the resume's project list:
 
 ## How it is built
 
-Everything is static files under `public/`, with no build step. `index.html` holds the page, its CSS and the site content as one inline data object; React 18, d3 and topojson load from a CDN and Babel standalone compiles the JSX in the browser. `intro.jsx` and `intro.css` are the opening animation, and `uploads/` has the resume PDF and images. Netlify serves `public/` directly from the `main` branch (`netlify.toml`).
+Everything is static files under `public/`, with no build step. `index.html` holds the page, its CSS and the site content as one inline data object; React 18, d3 and topojson load from a CDN and Babel standalone compiles the JSX in the browser. `intro.jsx` and `intro.css` are the opening animation, and `uploads/` has the resume PDF and images.
 
 ## Preview
 
