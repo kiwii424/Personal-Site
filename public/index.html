@@ -1364,6 +1364,7 @@ html[lang="zh-Hant"] body{line-height:1.95;letter-spacing:.035em}
 .course-link .arr{color:var(--accent)}
 .proj-demo{font-family:var(--font-mono);font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);padding:.25em .7em;cursor:pointer;transition:all 240ms var(--ease-out)}
 .proj-demo:hover{background:var(--accent);color:var(--paper)}
+.proj-badge{margin-left:.8em;color:var(--accent)}
 @media (max-width:780px){.edu-more{opacity:.85;transform:none}}
 
   </style>
@@ -1508,6 +1509,18 @@ window.SITE_DATA = {
   ],
 
   projects: [
+    {
+      title: { zh: "PipeTrace：手繪管路草圖轉 AutoCAD 圖", en: "PipeTrace: Hand-drawn Piping Sketches to AutoCAD" },
+      time: { zh: "2026 - 進行中", en: "2026 - Present" },
+      badge: { zh: "接案", en: "Contract" },
+      stack: "Python · Vision LLM · Rule engine · AutoCAD DWG / DXF",
+      desc: {
+        zh: "和夥伴一起接案開發的系統：把現場手繪的管路草圖（照片或掃描）轉成照客戶繪圖規範畫的 AutoCAD 圖。展示頁可以玩系統登入頁的管路動畫。",
+        en: "A system a partner and I are building for a client: it turns hand-drawn piping sketches (photos or scans) into AutoCAD drawings that follow the client's drafting standard. The demo page has the pipe animation from its sign-in page to play with."
+      },
+      tags: ["Contract", "CAD", "Vision LLM", "Rule Engine"],
+      demo: "demo-pipetrace.html"
+    },
     {
       title: "CUDA Attention Kernel & LLM Inference Benchmarking",
       time: "2026",
@@ -2040,9 +2053,9 @@ function Professional({ lang, setView }) {
               {d.projects.map((p, i) => (
                 <a className="proj-card" key={i} href={p.demo || p.link} target={p.demo && !p.demo.startsWith("http") ? "_self" : "_blank"} rel="noopener">
                   <div className="proj-meta">
-                    <span>{p.time}</span>
+                    <span>{t(p.time, lang)}{p.badge && <span className="proj-badge">{t(p.badge, lang)}</span>}</span>
                     <span style={{ display: "flex", gap: "0.8rem", alignItems: "center" }}>
-                      {p.demo && <span className="proj-demo" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(p.link, "_blank"); }}>{lang === "zh" ? "看 Code ↗" : "Code ↗"}</span>}
+                      {p.demo && p.link && <span className="proj-demo" onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(p.link, "_blank"); }}>{lang === "zh" ? "看 Code ↗" : "Code ↗"}</span>}
                       <span className="proj-arrow">↗</span>
                     </span>
                   </div>

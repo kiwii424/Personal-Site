@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · PipeTrace</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>
+.scene{--accent:var(--coral);position:relative;overflow:hidden;height:min(62vh,520px);min-height:340px;margin:1.6rem 0 0;border:2px solid var(--ink);background:var(--paper) radial-gradient(var(--line) .9px,transparent 1px) 0 0/18px 18px}
+.scene>:not(i){position:absolute;inset:0;width:100%;height:100%}
+.scene canvas{touch-action:none;cursor:crosshair}
+.scene i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--coral);pointer-events:none}
+.scene :is(b,u){background:radial-gradient(var(--coral) 1.3px,transparent 1.8px) 0 0/18px 18px;pointer-events:none}
+.scene b{width:220px;height:220px;opacity:0;transition:opacity .25s;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent)}
+@property --ring{syntax:"<length>";inherits:false;initial-value:0px}
+.scene u{-webkit-mask:radial-gradient(circle at var(--at),transparent calc(var(--ring) - 70px),#000 var(--ring),transparent calc(var(--ring) + 8px));mask:radial-gradient(circle at var(--at),transparent calc(var(--ring) - 70px),#000 var(--ring),transparent calc(var(--ring) + 8px));animation:ring .9s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes ring{from{--ring:0px}to{--ring:340px;opacity:0}}
+.scene svg{pointer-events:none}.scene svg:has(.on){z-index:1}
+.scene svg path{fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .5s}
+.scene svg .on{stroke:var(--coral);stroke-width:2.4}.scene svg .done{opacity:0}
+.scene svg .self{stroke-dasharray:1 1;stroke-dashoffset:1;animation:hand .6s ease-in-out both}
+@keyframes hand{from{visibility:hidden}1%{visibility:visible}to{stroke-dashoffset:0}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;border:2px solid var(--ink);border-top:none;background:var(--paper2);padding:.7rem .9rem}
+.bar .how{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.9rem;color:var(--ink2)}
+.bar .how b{color:var(--coral);font-family:var(--mono);font-size:.7rem;margin-right:.35em}
+.bar .btns{margin-left:auto;display:flex;gap:.5rem}
+.bar button{font:700 .66rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);padding:.75em 1em;min-height:40px;cursor:pointer}
+.bar button:hover,.bar button[aria-pressed=true]{color:var(--paper);background:var(--coral);border-color:var(--coral)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.end{border-color:var(--coral);color:var(--coral)}
+.kit{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin:.6rem 0 1rem;color:var(--ink2);font-size:.92rem}
+.credit{color:var(--ink3);font-size:.85rem}
+@media(max-width:640px){.scene{height:56vh;min-height:300px}.bar .btns{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)"><span class="zh">接案 · 進行中</span><span class="en">Contract work · In progress</span></span>
+<span class="code mono" style="color:var(--ink3)"><span class="zh">程式碼不公開</span><span class="en">Code is private</span></span>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow"><span class="zh">接案 · 進行中</span><span class="en">Contract work · In progress</span></div>
+<h1><em>PipeTrace</em><br><span class="zh">手繪管路圖轉 AutoCAD</span><span class="en">Hand-drawn piping sketches to AutoCAD</span></h1>
+<p class="lead"><span class="zh">和夥伴一起接案開發的系統：把現場手繪的管路草圖（照片或掃描）轉成照客戶繪圖規範畫的 AutoCAD 圖。下面是系統登入頁的動畫，可以自己畫畫看。</span><span class="en">A system a partner and I are building for a client: it turns hand-drawn piping sketches (photos or scans) into AutoCAD drawings that follow the client's drafting standard. Below is the animation from its sign-in page, and you can draw on it.</span></p>
+
+<div class="scene" id="scene" aria-hidden="true"></div>
+<div class="bar">
+<div class="how">
+<span><b>01</b><span class="zh">按住拖曳，畫一條線</span><span class="en">Drag to draw a line</span></span>
+<span><b>02</b><span class="zh">點空白處，長出一條</span><span class="en">Click empty space to grow one</span></span>
+<span><b>03</b><span class="zh">點零件，換一個</span><span class="en">Click a part to swap it</span></span>
+</div>
+<div class="btns">
+<button type="button" id="water" aria-pressed="false"><span class="zh">通水</span><span class="en">Water on</span></button>
+<button type="button" id="again"><span class="zh">重畫</span><span class="en">Redraw</span></button>
+</div>
+</div>
+<p class="kit"><span class="zh">零件是為這頁另外畫的：水龍頭、閘閥、壓力錶、水錶。</span><span class="en">The parts are drawn for this page only: a tap, a gate valve, a pressure gauge and a water meter.</span></p>
+
+<h2><span class="num">01</span><span class="zh">系統在做什麼</span><span class="en">What the system does</span></h2>
+<div class="flow"><span class="st"><span class="zh">手繪草圖</span><span class="en">Hand sketch</span></span><span class="ar">→</span><span class="st"><span class="zh">讀圖</span><span class="en">Read the sketch</span></span><span class="ar">→</span><span class="st"><span class="zh">套用繪圖規則</span><span class="en">Apply drafting rules</span></span><span class="ar">→</span><span class="st end">AutoCAD (DWG)</span></div>
+<p><span class="zh">現場人員用手畫管路和零件，系統讀出每一段管子、轉角和零件，再照客戶的繪圖規範畫成 AutoCAD 圖。</span><span class="en">People on site sketch the pipes and parts by hand. The system reads each run, bend and part, then draws it in AutoCAD following the client's drafting standard.</span></p>
+<p class="credit"><span class="zh">客戶的資料和程式碼都不公開。</span><span class="en">Client data and code are not public.</span></p>
+
+<div class="tags"><span class="tag">Python</span><span class="tag">Vision LLM</span><span class="tag">Rule engine</span><span class="tag">AutoCAD DWG / DXF</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+</div>
+</main>
+<script type="module">
+import {startScene} from './pipetrace.js';
+const scene = startScene(document.getElementById('scene'));
+const water = document.getElementById('water');
+water.onclick = () => { const on = water.getAttribute('aria-pressed') !== 'true'; water.setAttribute('aria-pressed', on); if (on) scene.flow(); else scene.ebb(); };
+document.getElementById('again').onclick = () => { water.setAttribute('aria-pressed', 'false'); scene.again(); };
+</script>
+</body>
+</html>
