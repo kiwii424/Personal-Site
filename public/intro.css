@@ -27,8 +27,8 @@
 .in-brandname{position:absolute;left:0;top:57vmin;width:100%;text-align:center;white-space:nowrap}
 .in-brandname .zhname{font-family:'LXGW WenKai TC',sans-serif;font-weight:700;font-size:9.5vmin}
 .in-brandname .enname{font-family:'Great Vibes','LXGW WenKai TC',cursive;font-weight:400;font-size:12vmin;color:#E15A5A;margin-left:2.2vmin}
-.in-brandbar{position:absolute;left:50%;top:75vmin;transform:translateX(-50%);min-width:64vmin;max-width:92vmin;height:7.4vmin;padding:0 3vmin;background:#E15A5A;display:flex;align-items:center;justify-content:center}
-.in-brandbar .in-zh{font-size:3.1vmin;color:#F2EEE4;white-space:nowrap}
+.in-brandbar{position:absolute;left:50%;top:75vmin;transform:translateX(-50%);width:max-content;min-width:64vmin;max-width:94vw;height:7.4vmin;padding:0 4vmin;background:#E15A5A;display:flex;align-items:center;justify-content:center}
+.in-brandbar .in-zh{font-size:min(3.1vmin,2.3vw);color:#F2EEE4;white-space:nowrap}
 .in-brandlabel{position:absolute;left:0;top:87vmin;width:100%;text-align:center;color:#E15A5A}
 .in-scatter{position:absolute}
 .in-scatter svg{width:7.5vmin;height:7.5vmin;display:block}
