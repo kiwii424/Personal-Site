@@ -1327,6 +1327,7 @@ h1,h2,h3{letter-spacing:.01em}
 .brand,.nav-link{white-space:nowrap}
 @media (min-width:901px){.hero-title em{white-space:nowrap;font-size:min(1.08em,calc((100vw - 110px)*.0715))}}
 @media (max-width:780px){.comp-award{display:table}}
+.hero-intro p+p,.about-body p+p{margin-top:.9em}
 @media (max-width:430px){.topnav-inner{padding-left:.9rem;padding-right:.9rem;gap:.5rem}.nav-controls{gap:.25rem}.lang-toggle button{padding:.42rem .5rem}.brand{gap:.45em}}
 .site-foot{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:.68rem}
 .next-hint{text-align:center;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--ink-soft);padding:2.4rem 0 .4rem}
@@ -1382,8 +1383,8 @@ window.SITE_DATA = {
       en: "(I/E)NTP"
     },
     intro: {
-      zh: "我目前是陽明交大 BASIC Lab 的研究助理，研究領域為 AI 電腦視覺，主要研究影像免疫（image immunization），讓圖片不會被 AI 隨意修改。我曾經做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並和隊友在 ICCAD 2025 CAD Contest 拿到全球第 8 名。目前正在申請美國 ECE 研究所，之後想往軟硬整合發展。我 2026 年從陽明交大電機系畢業，2025 年秋天在 UIUC 交換一學期。剛投稿一篇影像免疫相關的第一作者論文（正在審稿中）。",
-      en: "I'm a research assistant at NYCU's BASIC Lab, working on AI and computer vision. My research is on image immunization, which protects images from unwanted AI editing. I've also done projects in CUDA acceleration, RTL design, EDA, and AI, and my team placed 8th worldwide in the ICCAD 2025 CAD Contest. Having worked on both software and hardware, I want to go into hardware/software co-design, and I'm applying to ECE graduate programs in the US. I got my B.S. from NYCU in 2026 and spent Fall 2025 at UIUC as an exchange student. I have a first-author paper under review."
+      zh: "我目前是陽明交大 BASIC Lab 的研究助理，研究領域為 AI 電腦視覺，主要研究影像免疫（image immunization），讓圖片不會被 AI 隨意修改。我曾經做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並和隊友在 ICCAD 2025 CAD Contest 拿到全球第 8 名。目前正在申請美國 ECE 研究所，之後想往軟硬整合發展。\n\n我 2026 年從陽明交大電機系畢業，2025 年秋天在 UIUC 交換一學期。剛投稿一篇影像免疫相關的第一作者論文（正在審稿中）。",
+      en: "I'm a research assistant at NYCU's BASIC Lab, working on AI and computer vision. My research is on image immunization, which protects images from unwanted AI editing. I've also done projects in CUDA acceleration, RTL design, EDA, and AI, and my team placed 8th worldwide in the ICCAD 2025 CAD Contest. Having worked on both software and hardware, I want to go into hardware/software co-design, and I'm applying to ECE graduate programs in the US.\n\nI got my B.S. from NYCU in 2026 and spent Fall 2025 at UIUC as an exchange student. I have a first-author paper under review."
     },
     location: { zh: "台灣", en: "Taiwan" },
     contact: {
@@ -1861,7 +1862,7 @@ function Home({ lang, setView }) {
         <h1 className="hero-title">
           {lang === "zh" ? (<><span className="hero-hi">哈囉<span style={{ letterSpacing: "-0.12em" }}>.ᐟ.ᐟ.ᐟ.ᐟ</span> 我⁠是</span><br/>{"\u00A0\u00A0"}<em>{name}</em></>) : (<><span className="hero-hi">Heyyyy<span style={{ letterSpacing: "-0.12em" }}>.ᐟ.ᐟ.ᐟ.ᐟ</span> I'm</span><br/>{"\u00A0\u00A0"}<em>{name}</em></>)}
         </h1>
-        <p className="hero-intro">{t(d.profile.intro, lang)}</p>
+        <div className="hero-intro">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
         <div className="hero-ctas">
           <button className="cta primary" onClick={() => setView("prof")}><span className="lbl-full">{t(d.ui.hero_enter_prof, lang)}</span><span className="lbl-short">{t(d.ui.hero_enter_prof_s, lang)}</span></button>
           <button className="cta" onClick={() => setView("foot")}><span className="lbl-full">{t(d.ui.hero_enter_foot, lang)}</span><span className="lbl-short">{t(d.ui.hero_enter_foot_s, lang)}</span></button>
@@ -1930,7 +1931,7 @@ function Professional({ lang, setView }) {
         <div className="prof-section" data-key="about" ref={el => sectionRefs.current.about = el}>
           <FadeIn>
             <h2><span className="num">01</span> {t(d.ui.section_labels.about, lang)}</h2>
-            <p className="about-body">{t(d.profile.intro, lang)}</p>
+            <div className="about-body">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
           </FadeIn>
         </div>
 
