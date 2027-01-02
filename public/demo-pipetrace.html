@@ -12,6 +12,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="demo.css" />
+<script src="demo.js" defer></script>
 <style>
 .scene{--accent:var(--coral);position:relative;overflow:hidden;height:min(62vh,520px);min-height:340px;margin:1.6rem 0 0;border:2px solid var(--ink);background:var(--paper) radial-gradient(var(--line) .9px,transparent 1px) 0 0/18px 18px}
 .scene>:not(i){position:absolute;inset:0;width:100%;height:100%}
@@ -56,7 +57,7 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <div class="bar">
 <div class="how">
 <span><b>01</b><span class="zh">按住拖曳，畫一條線</span><span class="en">Drag to draw a line</span></span>
-<span><b>02</b><span class="zh">點空白處，長出一條</span><span class="en">Click empty space to grow one</span></span>
+<span><b>02</b><span class="zh">放開會自動生出</span><span class="en">Let go and it grows on its own</span></span>
 <span><b>03</b><span class="zh">點零件，換一個</span><span class="en">Click a part to swap it</span></span>
 </div>
 <div class="btns">
@@ -81,6 +82,7 @@ import {startScene} from './pipetrace.js';
 const scene = startScene(document.getElementById('scene'));
 const water = document.getElementById('water');
 water.onclick = () => { const on = water.getAttribute('aria-pressed') !== 'true'; water.setAttribute('aria-pressed', on); if (on) scene.flow(); else scene.ebb(); };
+document.addEventListener('mh:theme', () => { water.setAttribute('aria-pressed', 'false'); scene.redraw(); });
 document.getElementById('again').onclick = () => { water.setAttribute('aria-pressed', 'false'); scene.again(); };
 </script>
 </body>

@@ -108,3 +108,14 @@ th,td{padding:.45rem .4rem}
 .check-grid{grid-template-columns:1fr 1fr}
 h2{margin-top:2.2rem}
 }
+/* Language and theme buttons in the top bar (demo.js) */
+.dt-right{display:flex;align-items:center;gap:.7rem}
+.dt-ctl{display:flex;align-items:center;gap:.45rem}
+.dt-seg{display:flex;border:1.5px solid var(--ink)}
+.dt-seg button,.dt-theme{font:700 .66rem/1 var(--mono);letter-spacing:.08em;color:var(--ink);background:var(--paper);border:0;min-height:32px;padding:0 .75em;cursor:pointer}
+.dt-seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.dt-theme{display:inline-flex;align-items:center;justify-content:center;width:34px;padding:0;border:1.5px solid var(--ink)}
+.dt-seg button:hover,.dt-theme:hover{color:var(--coral)}
+.dt-seg button[aria-pressed=true]:hover{color:var(--paper)}
+.dt-seg button:focus-visible,.dt-theme:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+@media(max-width:640px){.dt-right{gap:.5rem;margin-left:auto}.dt .code{padding:.45em .6em}}

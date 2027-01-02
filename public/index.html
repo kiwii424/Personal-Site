@@ -1351,6 +1351,16 @@ html[lang="zh-Hant"] body{line-height:1.95;letter-spacing:.035em}
 .back-btn:hover{color:var(--accent);border-color:var(--accent)}
 .course-photo{position:relative;aspect-ratio:3/2;max-height:420px;width:100%;margin:1.4rem 0 2rem;border:1px solid var(--hairline);overflow:hidden;color:var(--ink-soft)}
 .course-photo svg{position:absolute;inset:0;width:100%;height:100%}
+.trip-photo img,.other-photo img,.course-photo img{display:block;width:100%;height:100%;object-fit:cover}
+/* Section bar on mid and narrow screens: tighter items, faded edge shows it scrolls */
+@media (max-width:1240px){.pt-link{padding:.8rem .55rem;font-size:.9rem}}
+@media (max-width:1100px){.prof-topnav{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}}
+/* Project cards: one column once two columns get cramped */
+@media (max-width:860px){.proj-grid{grid-template-columns:1fr}.proj-card{border-right:none}.proj-desc{max-width:none}}
+/* Competitions date column lines up with the other sections */
+.comp-item{grid-template-columns:160px 1fr}
+@media (max-width:640px){.comp-item{grid-template-columns:1fr}}
+
 .course-photo .ph-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
 .course-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .course-groups{display:flex;flex-direction:column;gap:calc(var(--space-unit)*1.3)}
@@ -1908,6 +1918,11 @@ function Professional({ lang, setView }) {
   const labels = d.sidebar[lang];
   const [active, setActive] = useState("about");
   const sectionRefs = useRef({});
+  const navRef = useRef(null);
+  useEffect(() => { // the section bar scrolls sideways on narrow screens: keep the current item in view
+    const nav = navRef.current, a = nav && nav.querySelector(".pt-link.active");
+    if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     // Topmost-section scroll-spy: active = last section whose top passed the nav line
@@ -1934,7 +1949,7 @@ function Professional({ lang, setView }) {
 
   return (
     <section className="prof-layout">
-      <nav className="prof-topnav">
+      <nav className="prof-topnav" ref={navRef}>
         {keys.map((k, i) => (
           <a key={k} className={`pt-link ${active === k ? "active" : ""}`} onClick={() => scrollTo(k)}>
             <span className="num">{num(i)}</span>
@@ -2358,17 +2373,13 @@ function Footprint({ lang, mapStyle }) {
                   {t(trip.place, lang)}
                 </div>
                 <div className="trip-note">{t(trip.note, lang)}</div>
-                <div className="trip-photos">
-                  {[0, 1, 2].map(k => (
-                    <div className="trip-photo" key={k}>
-                      <svg viewBox="0 0 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <rect width="80" height="60" fill="currentColor" opacity="0.04"/>
-                        <line x1="0" y1="0" x2="80" y2="60" stroke="currentColor" strokeWidth="0.4" opacity="0.35"/>
-                        <line x1="80" y1="0" x2="0" y2="60" stroke="currentColor" strokeWidth="0.4" opacity="0.35"/>
-                      </svg>
-                    </div>
-                  ))}
-                </div>
+                {trip.photos && trip.photos.length > 0 && (
+                  <div className="trip-photos">
+                    {trip.photos.map((src, k) => (
+                      <div className="trip-photo" key={k}><img src={src} alt="" loading="lazy" /></div>
+                    ))}
+                  </div>
+                )}
               </div>
             </FadeIn>
           ))}
@@ -2404,9 +2415,7 @@ function Coursework({ lang, school, setView }) {
         <div className="hero-eyebrow">{t(c.eyebrow, lang)}</div>
         <h1 className="foot-title">{t(c.title, lang)}</h1>
         <div className="course-photo">
-          <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="currentColor" opacity="0.04"/><line x1="0" y1="0" x2="300" y2="200" stroke="currentColor" strokeWidth="0.6" opacity="0.35"/><line x1="300" y1="0" x2="0" y2="200" stroke="currentColor" strokeWidth="0.6" opacity="0.35"/></svg>
-          <span className="ph-label">{t(c.photoLabel, lang)}</span>
-          <img src={c.photo} alt="" onError={(e) => { e.target.style.display = "none"; }} />
+          <img src={c.photo} alt="" onError={(e) => { e.target.parentNode.style.display = "none"; }} />
         </div>
       </FadeIn>
       <div className="course-groups">
@@ -2435,13 +2444,7 @@ function OtherMe({ lang }) {
         {d.others.map((o, i) => (
           <FadeIn key={i} delay={i * 60} className="other-card">
             <div className="other-num">{String(i + 1).padStart(2, "0")}</div>
-            <div className="trip-photo other-photo">
-              <svg viewBox="0 0 80 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="80" height="60" fill="currentColor" opacity="0.04"/>
-                <line x1="0" y1="0" x2="80" y2="60" stroke="currentColor" strokeWidth="0.4" opacity="0.35"/>
-                <line x1="80" y1="0" x2="0" y2="60" stroke="currentColor" strokeWidth="0.4" opacity="0.35"/>
-              </svg>
-            </div>
+            {o.photo && <div className="trip-photo other-photo"><img src={o.photo} alt="" loading="lazy" /></div>}
             <div className="other-title">{t(o.title, lang)}</div>
           </FadeIn>
         ))}

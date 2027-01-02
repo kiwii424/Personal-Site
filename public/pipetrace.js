@@ -99,7 +99,7 @@ function startScene(el) {
   });
   watch.observe(el);
   dark.onchange = () => begin(true);
-  return { flow: () => Promise.race([now?.flow(), pause(1e3)]), ebb: () => now?.ebb(), again: () => begin() };
+  return { flow: () => Promise.race([now?.flow(), pause(1e3)]), ebb: () => now?.ebb(), again: () => begin(), redraw: () => begin(true) };
 }
 function planner(cols, rows) {
   const used = /* @__PURE__ */ new Set(), key = (c, r) => `${c},${r}`, inside = (c, r) => c >= 0 && r >= 0 && c < cols && r < rows, free = (c, r) => inside(c, r) && !used.has(key(c, r));
