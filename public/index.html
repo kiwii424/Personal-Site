@@ -1365,6 +1365,8 @@ html[lang="zh-Hant"] body{line-height:1.95;letter-spacing:.035em}
 .proj-demo{font-family:var(--font-mono);font-weight:700;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1.5px solid var(--accent);padding:.25em .7em;cursor:pointer;transition:all 240ms var(--ease-out)}
 .proj-demo:hover{background:var(--accent);color:var(--paper)}
 .proj-badge{margin-left:.8em;color:var(--accent)}
+.hl{color:var(--accent);font-weight:700}
+.proj-tag.em{border-color:var(--accent);color:var(--accent)}
 @media (max-width:780px){.edu-more{opacity:.85;transform:none}}
 
   </style>
@@ -1384,8 +1386,8 @@ window.SITE_DATA = {
       en: "(I/E)NTP"
     },
     intro: {
-      zh: "我目前在陽明交大 BASIC Lab 擔任研究助理，研究領域為 AI 電腦視覺，主要研究影像免疫（image immunization），讓圖片不會被 AI 隨意修改。我曾經做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並和隊友在 ICCAD 2025 CAD Contest 拿到全球第 8 名。目前正在申請美國 ECE 研究所，之後想往軟硬整合發展。\n\n我 2026 年從陽明交大電機系畢業，2025 年秋天在 UIUC 交換一學期。剛投稿一篇影像免疫相關的第一作者論文（正在審稿中）。",
-      en: "I'm a research assistant at NYCU's BASIC Lab, working on AI and computer vision. My research is on image immunization, which protects images from unwanted AI editing. I've also done projects in CUDA acceleration, RTL design, EDA, and AI, and my team placed 8th worldwide in the ICCAD 2025 CAD Contest. Having worked on both software and hardware, I want to go into hardware/software co-design, and I'm applying to ECE graduate programs in the US.\n\nI got my B.S. from NYCU in 2026 and spent Fall 2025 at UIUC as an exchange student. I have a first-author paper under review."
+      zh: "我目前在陽明交大 BASIC Lab 擔任研究助理，研究領域為 AI 電腦視覺，主要研究影像免疫（image immunization），讓圖片不會被 AI 隨意修改。我曾經做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並和隊友在 ICCAD 2025 CAD Contest 拿到全球第 8 名。目前正在申請美國 ECE 研究所，之後想往軟硬整合發展。\n\n我 2026 年從陽明交大電機系畢業，2025 年秋天在 UIUC 交換一學期。剛投稿一篇影像免疫相關的**第一作者**論文（正在審稿中）。",
+      en: "I'm a research assistant at NYCU's BASIC Lab, working on AI and computer vision. My research is on image immunization, which protects images from unwanted AI editing. I've also done projects in CUDA acceleration, RTL design, EDA, and AI, and my team placed 8th worldwide in the ICCAD 2025 CAD Contest. Having worked on both software and hardware, I want to go into hardware/software co-design, and I'm applying to ECE graduate programs in the US.\n\nI got my B.S. from NYCU in 2026 and spent Fall 2025 at UIUC as an exchange student. I have a **first-author** paper under review."
     },
     location: { zh: "台灣", en: "Taiwan" },
     contact: {
@@ -1446,8 +1448,8 @@ window.SITE_DATA = {
       advisor: { zh: "研究助理 · 指導教授：帥宏翰", en: "Research Assistant · Advisor: Prof. Hong-Han Shuai" },
       time: { zh: "2026.02 - 至今", en: "Feb 2026 - Present" },
       desc: {
-        zh: "研究 diffusion 影像編輯的 image immunization 防禦在什麼情況下會失效。第一作者論文正在審稿中，內容見「論文發表」。",
-        en: "Studies when image immunization defenses against diffusion-based editing fail. First-author manuscript under review (see Publications)."
+        zh: "研究 diffusion 影像編輯的 image immunization 防禦在什麼情況下會失效。**第一作者**論文正在審稿中，內容見「論文發表」。",
+        en: "Studies when image immunization defenses against diffusion-based editing fail. **First-author** manuscript under review (see Publications)."
       },
       tags: ["Adversarial ML", "Image Immunization", "Diffusion"]
     },
@@ -1752,6 +1754,8 @@ function useLocal(key, initial) {
   return [v, setV];
 }
 
+const EM_TAGS = new Set(["Contract"]); // tags shown in the accent colour
+const hl = (s) => typeof s === "string" && s.includes("**") ? s.split(/\*\*(.+?)\*\*/).map((x, i) => i % 2 ? <span className="hl" key={i}>{x}</span> : x) : s;
 const t = (val, lang) => (val && typeof val === "object" && "zh" in val) ? val[lang] : val;
 
 // Mobile only: description hidden behind a tap-to-expand toggle
@@ -1876,7 +1880,7 @@ function Home({ lang, setView }) {
         <h1 className="hero-title">
           {lang === "zh" ? (<><span className="hero-hi">哈囉<span style={{ letterSpacing: "-0.12em" }}>.ᐟ.ᐟ.ᐟ.ᐟ</span> 我⁠是</span><br/>{"\u00A0\u00A0"}<em>{name}</em></>) : (<><span className="hero-hi">Heyyyy<span style={{ letterSpacing: "-0.12em" }}>.ᐟ.ᐟ.ᐟ.ᐟ</span> I'm</span><br/>{"\u00A0\u00A0"}<em>{name}</em></>)}
         </h1>
-        <div className="hero-intro">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
+        <div className="hero-intro">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{hl(para)}</p>)}</div>
         <div className="hero-ctas">
           <button className="cta primary" onClick={() => setView("prof")}><span className="lbl-full">{t(d.ui.hero_enter_prof, lang)}</span><span className="lbl-short">{t(d.ui.hero_enter_prof_s, lang)}</span></button>
           <button className="cta" onClick={() => setView("foot")}><span className="lbl-full">{t(d.ui.hero_enter_foot, lang)}</span><span className="lbl-short">{t(d.ui.hero_enter_foot_s, lang)}</span></button>
@@ -1945,7 +1949,7 @@ function Professional({ lang, setView }) {
         <div className="prof-section" data-key="about" ref={el => sectionRefs.current.about = el}>
           <FadeIn>
             <h2><span className="num">01</span> {t(d.ui.section_labels.about, lang)}</h2>
-            <div className="about-body">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{para}</p>)}</div>
+            <div className="about-body">{t(d.profile.intro, lang).split("\n\n").map((para, i) => <p key={i}>{hl(para)}</p>)}</div>
           </FadeIn>
         </div>
 
@@ -1977,11 +1981,11 @@ function Professional({ lang, setView }) {
                 <div className="tl-item" key={i}>
                   <div className="tl-period">{t(p.venue, lang)}</div>
                   <div className="tl-body">
-                    <div className="tl-role">{p.title} <span className="proj-tag" style={{ marginLeft: ".4rem", whiteSpace: "nowrap", verticalAlign: "middle" }}>{lang === "zh" ? "一作" : "First Author"}</span></div>
+                    <div className="tl-role">{p.title} <span className="proj-tag em" style={{ marginLeft: ".4rem", whiteSpace: "nowrap", verticalAlign: "middle" }}>{lang === "zh" ? "一作" : "First Author"}</span></div>
                     <div className="tl-org"><b style={{ color: "var(--ink)" }}>Meredith Huang</b>{p.authors.replace("Meredith Huang", "")}</div>
-                    <MobileDesc className="tl-desc" lang={lang}>{t(p.desc, lang)}</MobileDesc>
+                    <MobileDesc className="tl-desc" lang={lang}>{hl(t(p.desc, lang))}</MobileDesc>
                     <div className="proj-tags">
-                      {p.tags.map((tag, j) => <span className="proj-tag" key={j}>{tag}</span>)}
+                      {p.tags.map((tag, j) => <span className={EM_TAGS.has(tag) ? "proj-tag em" : "proj-tag"} key={j}>{tag}</span>)}
                     </div>
                   </div>
                 </div>
@@ -2001,9 +2005,9 @@ function Professional({ lang, setView }) {
                   <div className="tl-body">
                     <div className="tl-role">{t(r.lab, lang)}</div>
                     <div className="tl-org">{t(r.advisor, lang)}</div>
-                    <MobileDesc className="tl-desc" lang={lang}>{t(r.desc, lang)}</MobileDesc>
+                    <MobileDesc className="tl-desc" lang={lang}>{hl(t(r.desc, lang))}</MobileDesc>
                     <div className="proj-tags">
-                      {r.tags.map((tag, j) => <span className="proj-tag" key={j}>{tag}</span>)}
+                      {r.tags.map((tag, j) => <span className={EM_TAGS.has(tag) ? "proj-tag em" : "proj-tag"} key={j}>{tag}</span>)}
                     </div>
                   </div>
                 </div>
@@ -2024,7 +2028,7 @@ function Professional({ lang, setView }) {
                     <div className="comp-title">{t(c.title, lang)}</div>
                     {c.award && <div className="comp-award">★ {t(c.award, lang)}</div>}
                     <MobileDesc className="comp-detail" lang={lang}>
-                      <p className="tl-desc">{t(c.desc, lang)}</p>
+                      <p className="tl-desc">{hl(t(c.desc, lang))}</p>
                       {c.metrics && (
                         <div className="comp-metrics">
                           {c.metrics.map((m, j) => (
@@ -2037,7 +2041,7 @@ function Professional({ lang, setView }) {
                       )}
                     </MobileDesc>
                     <div className="proj-tags">
-                      {c.tags.map((tag, j) => <span className="proj-tag" key={j}>{tag}</span>)}
+                      {c.tags.map((tag, j) => <span className={EM_TAGS.has(tag) ? "proj-tag em" : "proj-tag"} key={j}>{tag}</span>)}
                     </div>
                   </div>
                 </div>
@@ -2062,9 +2066,9 @@ function Professional({ lang, setView }) {
                   </div>
                   <div className="proj-title">{t(p.title, lang)}</div>
                   <div className="proj-stack">{p.stack}</div>
-                  <MobileDesc className="proj-desc" lang={lang}>{t(p.desc, lang)}</MobileDesc>
+                  <MobileDesc className="proj-desc" lang={lang}>{hl(t(p.desc, lang))}</MobileDesc>
                   <div className="proj-tags">
-                    {p.tags.map((tag, j) => <span className="proj-tag" key={j}>{tag}</span>)}
+                    {p.tags.map((tag, j) => <span className={EM_TAGS.has(tag) ? "proj-tag em" : "proj-tag"} key={j}>{tag}</span>)}
                   </div>
                 </a>
               ))}
