@@ -1382,8 +1382,8 @@ window.SITE_DATA = {
       en: "(I/E)NTP"
     },
     intro: {
-      zh: "我現在在陽明交大 BASIC Lab 做 AI 與電腦視覺研究，做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並在 ICCAD 2025 CAD Contest 拿到全球第 8 名，之後想往軟硬整合方面發展，目前正在申請美國 ECE 研究所。2026 年從陽明交大電機系畢業，2025 年秋天曾在 UIUC 交換一學期。目前第一作者的 image immunization 論文正在審稿中。",
-      en: "I do AI and computer vision research at NYCU's BASIC Lab. My projects cover CUDA acceleration, RTL design, EDA, and AI, and I placed 8th worldwide in the ICCAD 2025 CAD Contest. I want to move into hardware/software co-design next, and I'm applying to ECE graduate programs in the US. I finished my B.S. at NYCU in 2026 and spent Fall 2025 on exchange at UIUC. My first-author paper on image immunization is under review."
+      zh: "我現在在陽明交大 BASIC Lab 做 AI 與電腦視覺（image immunization）研究，做過 CUDA 加速、RTL 設計、EDA 和 AI 相關專案，並在 ICCAD 2025 CAD Contest 拿到全球第 8 名，之後想往軟硬整合方面發展，目前正在申請美國 ECE 研究所。2026 年從陽明交大電機系畢業，2025 年秋天曾在 UIUC 交換一學期。目前第一作者的論文正在審稿中。",
+      en: "I do research in AI and computer vision (image immunization) at NYCU's BASIC Lab. My projects cover CUDA acceleration, RTL design, EDA, and AI, and I placed 8th worldwide in the ICCAD 2025 CAD Contest. I want to move into hardware/software co-design next, and I'm applying to ECE graduate programs in the US. I finished my B.S. at NYCU in 2026 and spent Fall 2025 on exchange at UIUC. My first-author paper is under review."
     },
     location: { zh: "台灣", en: "Taiwan" },
     contact: {
@@ -1419,7 +1419,7 @@ window.SITE_DATA = {
     {
       title: "A Blind Spot in Image Immunization: Beyond the Protected Subject",
       authors: "Meredith Huang, Ling Lo, Tzu-Ling Lin, Hong-Han Shuai",
-      venue: { zh: "審稿中 · CVPR 2027", en: "Under review · CVPR 2027" },
+      venue: { zh: "審稿中", en: "Under review" },
       desc: {
         zh: "發現 7 種基於 diffusion 的 image immunization 防禦都有背景脈絡漏洞：只把背景換成黑色、主體像素完全不動，免疫成功率就下降超過 89%（降到 ≤4.1%）。用控制實驗把背景內容和擾動分開，找出 VAE encoder 中共用的 GroupNorm 統計量是兩者耦合的路徑（固定 GroupNorm 後，latent shift 平方的變異減少 36-50%）。提出 dynamic background optimization，搭配 paired latent regularization，在 64 種背景上最佳化；在 6 種防禦上找回 60-80% 的 LPIPS 下降，使用者研究中換背景後的編輯成功率從 69% 降到 30%（28 位受試者）。",
         en: "Found a background-context vulnerability in 7 diffusion-based image immunization defenses: replacing only the background with black dropped immunization success rates by >89% (to ≤4.1%) while the subject pixels stayed unchanged. Controlled experiments that separate background content from perturbations identified shared GroupNorm statistics in the VAE encoder as the coupling pathway (fixing GroupNorm reduced squared latent-shift variation by 36-50%). Proposed dynamic background optimization with paired latent regularization over 64 varied backgrounds, which recovers 60-80% of the LPIPS drop across 6 defenses and cuts user-study edit success after replacement from 69% to 30% (28 participants)."
@@ -1444,8 +1444,8 @@ window.SITE_DATA = {
       advisor: { zh: "研究助理 · 指導教授：帥宏翰", en: "Research Assistant · Advisor: Prof. Hong-Han Shuai" },
       time: { zh: "2026.02 - 至今", en: "Feb 2026 - Present" },
       desc: {
-        zh: "研究 diffusion 影像編輯的 image immunization 防禦在什麼情況下會失效。第一作者論文正在 CVPR 2027 審稿中，內容見「論文發表」。",
-        en: "Studies when image immunization defenses against diffusion-based editing fail. First-author manuscript under review at CVPR 2027 (see Publications)."
+        zh: "研究 diffusion 影像編輯的 image immunization 防禦在什麼情況下會失效。第一作者論文正在審稿中，內容見「論文發表」。",
+        en: "Studies when image immunization defenses against diffusion-based editing fail. First-author manuscript under review (see Publications)."
       },
       tags: ["Adversarial ML", "Image Immunization", "Diffusion"]
     },
