@@ -50,12 +50,12 @@ function shape(type, { w, len: L, a = 90, s = 1, side = 1 }) {
       return { d: box(-e, 0, e, -L) + spout + "Z", lines: [{ d: box(-e, 0, e, -L) }, { d: spout }, { d: handle }], dots: [{ x: r1(sx + w * 0.09), y: r1(y + w * 0.42), r: w * 0.05 }] };
     }
     case "wheel": {
-      const e = h + w * 0.12, tie = `M${-e} 0H${e}L0 ${r1(m)}ZM${-e} ${r1(-L)}H${e}L0 ${r1(m)}Z`, c = -e - w * 0.34, r = w * 0.2;
+      const e = h + w * 0.12, tie = `M${-e} 0H${e}L0 ${r1(m)}ZM${-e} ${r1(-L)}H${e}L0 ${r1(m)}Z`, c = -e - w * 0.3, r = w * 0.18;
       const spokes = `M${r1(c - r)} ${r1(m)}H${r1(c + r)}M${r1(c)} ${r1(m - r)}V${r1(m + r)}M0 ${r1(m)}H${r1(c + r)}`;
       return { d: tie + ring(c, m, r), lines: [{ d: tie }, { d: spokes }, { d: ring(c, m, r) }], dots: [] };
     }
     case "gauge": {
-      const r = w * 0.24, c = h + w * 0.2 + r, needle = `M${r1(c)} ${r1(m)}L${r1(c + r * 0.55)} ${r1(m - r * 0.55)}M${r1(h)} ${r1(m)}H${r1(c - r)}`;
+      const r = w * 0.22, c = h + w * 0.15 + r, needle = `M${r1(c)} ${r1(m)}L${r1(c + r * 0.55)} ${r1(m - r * 0.55)}M${r1(h)} ${r1(m)}H${r1(c - r)}`;
       return { d: pipe + ring(c, m, r), lines: [{ d: walls }, { d: ring(c, m, r) }, { d: needle }], dots: [{ x: r1(c), y: r1(m), r: w * 0.04 }] };
     }
     case "meter": {
@@ -224,7 +224,7 @@ function build(line, { at, w, cell, plan }) {
       c.arc(cx, cy, r, 0, 7);
       lines.push({ path: c });
     }
-    parts.push({ type, x, y, way, row, s: o?.s, R, from: len, to: len += L, face: new Path2D(s.d), lines, half: type === "tee" ? arm : cell * 0.45 });
+    parts.push({ type, x, y, way, row, s: o?.s, R, from: len, to: len += L, face: new Path2D(s.d), lines, half: type === "tee" ? arm : cell * 0.48 });
   };
   const fill = (L, n, bare) => {
     if (L < 1) return [];
