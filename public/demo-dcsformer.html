@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · Transformer Attention Block in RTL</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · RTL</span>
+<a class="code mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/final_dcsformer" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">RTL · SystemVerilog</div>
+<h1>Transformer <em>Attention</em> Block in RTL</h1>
+<p class="lead"><span class="zh">用 SystemVerilog 設計 attention 運算的硬體：算 I·Iᵀ、逐列平均和加權輸出，目標是讓 cycles × cycle time × area 最小。</span><span class="en">Attention-style hardware in SystemVerilog: it computes I·Iᵀ, row averages and weighted outputs, tuned to minimize cycles × cycle time × area.</span></p>
+<div class="stats">
+<div class="stat"><b>148</b><span class="zh">cycles</span><span class="en">Cycles</span></div>
+<div class="stat"><b>4.2</b><span class="zh">cycle time</span><span class="en">Cycle time</span></div>
+<div class="stat"><b>493,831</b><span class="zh">面積</span><span class="en">Area</span></div>
+<div class="stat"><b>3.0×</b><span class="zh">分數比第一版低</span><span class="en">Lower score than version 1</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">架構</span><span class="en">Architecture</span></h2>
+<div class="flow"><span class="st">S_idle</span><span class="ar">→</span><span class="st">S_in</span><span class="ar">→</span><span class="st">S_sum</span><span class="ar">→</span><span class="st">S_avg</span><span class="ar">→</span><span class="st">S_w</span><span class="ar">→</span><span class="st">S_wait</span></div>
+<figure class="chart">
+<img src="uploads/dcsformer-block.png" alt="Block diagram of the DCSformer FSM and datapath" loading="lazy" />
+<figcaption><span class="zh">FSM 與 datapath 方塊圖（手繪，來自 report）</span><span class="en">FSM and datapath block diagram (hand-drawn, from the report)</span></figcaption>
+</figure>
+<details class="step" open>
+<summary><span class="n">1</span><span class="zh">乘法切 pipeline，只存半個矩陣</span><span class="en">Pipelined multiply, half the matrix stored</span></summary>
+<div class="body"><span class="zh">輸入填進 8×16 矩陣，乘法切成 pipeline 累加到 mm[8][8]。乘積矩陣對稱，所以只存對角線一側。</span><span class="en">Inputs fill an 8×16 matrix; a pipelined multiply accumulates into mm[8][8]. The product is symmetric, so only one side of the diagonal is stored.</span></div>
+</details>
+<details class="step">
+<summary><span class="n">2</span><span class="zh">列加總與平均</span><span class="en">Row sums and average</span></summary>
+<div class="body"><span class="zh">S_sum 逐列加總，對角線另一側的值從對稱位置補；S_avg 除以 8。</span><span class="en">S_sum adds each row, reading the missing half from its mirror entry; S_avg divides by 8.</span></div>
+</details>
+<details class="step">
+<summary><span class="n">3</span><span class="zh">八個平行的加權乘積</span><span class="en">Eight parallel weighted products</span></summary>
+<div class="body"><span class="zh">S_w 把平均值和權重切成 8 個 pipeline 乘積再相加，算完一整列輸出。</span><span class="en">S_w splits the averaged row and the weights into eight pipelined products and sums them into one output row.</span></div>
+</details>
+<h2><span class="num">02</span><span class="zh">每個版本的分數</span><span class="en">Score by version</span></h2>
+<figure class="chart">
+<img src="uploads/dcsformer-score.svg" alt="Cycles times cycle time times area for each version, from 929 million to 307 million" loading="lazy" />
+<figcaption><span class="zh">cycles × cycle time × area，每個版本取最好的一組 · 來自 optimization_log.txt</span><span class="en">Cycles × cycle time × area, best run per version · from optimization_log.txt</span></figcaption>
+</figure>
+<div class="tags"><span class="tag">SystemVerilog</span><span class="tag">FSM</span><span class="tag">Pipelining</span><span class="tag">Synthesis</span><span class="tag">Area / Timing</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/final_dcsformer" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>

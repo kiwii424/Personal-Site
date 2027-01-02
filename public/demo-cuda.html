@@ -25,8 +25,8 @@ try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||
 <h1><span class="zh">用 <em>CUDA</em> 加速 CNN 前向卷積</span><span class="en">Accelerating CNN Convolution with <em>CUDA</em></span></h1>
 <p class="lead"><span class="zh">在 LeNet-5 風格的推論管線上優化卷積層：從 CPU baseline、直接 CUDA 卷積、im2col、kernel fusion，一路做到 streams 與 Tensor Cores，每一步都用 profiler 量測。</span><span class="en">Optimizing the convolution layers of a LeNet-5-style inference pipeline: from a CPU baseline through direct CUDA convolution, im2col, and kernel fusion to streams and Tensor Cores, with every step measured by profilers.</span></p>
 <div class="stats">
-<div class="stat"><b>60 → <i>38.49</i> ms</b><span class="zh">Op time 總和（batch 10,000）</span><span class="en">Total op time (batch 10,000)</span></div>
-<div class="stat"><b><i>−35.9%</i></b><span class="zh">相對 60ms 滿分線</span><span class="en">Under the 60ms full-credit bar</span></div>
+<div class="stat"><b>73.76 → <i>38.49</i> ms</b><span class="zh">Op time 總和（batch 10,000）</span><span class="en">Total op time (batch 10,000)</span></div>
+<div class="stat"><b><i>−47.8%</i></b><span class="zh">相對 fused baseline，低於 60ms 滿分線</span><span class="en">Vs the fused baseline, under the 60ms full-credit bar</span></div>
 <div class="stat"><b>A40 · CUDA 12.4</b><span>NCSA Delta · Slurm</span></div>
 <div class="stat"><b>nsys + ncu</b><span>Profiling</span></div>
 </div>

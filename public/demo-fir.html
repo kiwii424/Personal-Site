@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo · FIR Filter Accelerator on a Zynq FPGA</title>
+<script>
+(function(){var d=document.documentElement;
+try{var t=JSON.parse(localStorage.getItem("mh.theme"));d.dataset.theme=(t==="dark"||t==="light")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");}catch(e){d.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}
+try{var l=JSON.parse(localStorage.getItem("mh.lang"));d.dataset.lang=(l==="en"||l==="zh")?l:((navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en");}catch(e){d.dataset.lang=(navigator.language||"en").toLowerCase().indexOf("zh")===0?"zh":"en";}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="demo.css" />
+<style>.flow{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1.4rem 0;font-family:var(--mono);font-weight:700;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}.flow .st{border:1.5px solid var(--ink);background:var(--paper2);padding:.45em .8em}.flow .ar{color:var(--coral)}.flow .st.knob{border-color:var(--coral);color:var(--coral)}figure.chart{background:#fff}figure.chart img{padding:.6rem}</style>
+</head>
+<body>
+<header class="dt">
+<a class="back mono" href="index.html">Meredith's home</a>
+<span class="mono" style="color:var(--ink3)">Project Demo · FPGA</span>
+<a class="code mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/labs/lab09_fpga_fir" target="_blank" rel="noopener">Code ↗</a>
+</header>
+<main class="wrap">
+<a class="back-btn mono" href="index.html#projects"><span class="zh">← 返回履歷</span><span class="en">← Back to resume</span></a>
+<div class="eyebrow">FPGA · HW/SW Co-design</div>
+<h1><em>FIR</em> Accelerator on a Zynq FPGA</h1>
+<p class="lead"><span class="zh">把 FIR filter 放進 Zynq 的 programmable logic，用 AXI DMA 從 ARM 核心送資料進出，跟同一顆晶片上的 SciPy 軟體版本比速度。</span><span class="en">An FIR filter moved into the programmable logic of a Zynq SoC, fed by AXI DMA from the ARM core, and timed against SciPy running on the same chip.</span></p>
+<div class="stats">
+<div class="stat"><b>22.9×</b><span class="zh">相對 SciPy</span><span class="en">vs SciPy</span></div>
+<div class="stat"><b>PYNQ-Z2</b><span class="zh">Zynq xc7z020</span><span class="en">Zynq xc7z020</span></div>
+<div class="stat"><b>AXI DMA</b><span class="zh">資料搬移</span><span class="en">Data movement</span></div>
+<div class="stat"><b>Vivado</b><span class="zh">block design</span><span class="en">Block design</span></div>
+</div>
+<h2><span class="num">01</span><span class="zh">系統架構</span><span class="en">System</span></h2>
+<figure class="chart">
+<img src="uploads/fir-system.svg" alt="FIR filter in programmable logic, driven from Python on the ARM core" loading="lazy" />
+<figcaption><span class="zh">FIR filter 放在 programmable logic，資料經 AXI DMA 進出，由 ARM 核心上的 Python notebook 驅動</span><span class="en">The FIR filter runs in programmable logic, with data moved by AXI DMA and driven from a Python notebook on the ARM core</span></figcaption>
+</figure>
+<div class="flow"><span class="st">Python (ARM)</span><span class="ar">→</span><span class="st">AXI DMA</span><span class="ar">→</span><span class="st">FIR Compiler (PL)</span><span class="ar">→</span><span class="st">AXI DMA</span><span class="ar">→</span><span class="st">Python (ARM)</span></div>
+<h2><span class="num">02</span><span class="zh">板上量測</span><span class="en">Measured on the board</span></h2>
+<figure class="chart">
+<img src="uploads/fir-hw-result.png" alt="Jupyter notebook output showing a 22.9x hardware acceleration factor and the filtered signal" loading="lazy" />
+<figcaption><span class="zh">板上 notebook 的輸出：硬體執行時間與加速倍數，綠線是濾波後的訊號</span><span class="en">Notebook output on the board: hardware execution time and acceleration factor; the green line is the filtered signal</span></figcaption>
+</figure>
+<p class="small"><span class="zh">同一組含雜訊的訊號分別用 SciPy（ARM 上的軟體）和 PL 上的 FIR 濾波，硬體快 22.9 倍</span><span class="en">The same noisy signal filtered with SciPy in software on the ARM core and with the FIR in programmable logic; the hardware was 22.9x faster</span></p>
+<h2><span class="num">03</span><span class="zh">我做的</span><span class="en">What I built</span></h2>
+<p><span class="zh">用 Vivado 建 block design（<code>fir_accel.tcl</code>）：Zynq processing system、Xilinx FIR Compiler IP 和 AXI DMA，用 AXI-Stream 接起來並產生 bitstream，再到 PYNQ 板上的 notebook 分別跑軟體和硬體版本、比較執行時間。</span><span class="en">A Vivado block design (<code>fir_accel.tcl</code>) with the Zynq processing system, the Xilinx FIR Compiler IP and AXI DMA, connected over AXI-Stream and built into a bitstream; then a notebook on the PYNQ board runs the software and hardware versions and compares their times.</span></p>
+<div class="tags"><span class="tag">FPGA</span><span class="tag">Zynq</span><span class="tag">AXI DMA</span><span class="tag">Vivado</span><span class="tag">PYNQ</span><span class="tag">HW/SW Co-design</span></div>
+<div class="foot">
+<a class="mono" href="index.html#projects"><span class="zh">← 回到個人網站</span><span class="en">← Back to site</span></a>
+<a class="mono" href="https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/labs/lab09_fpga_fir" target="_blank" rel="noopener">View code on GitHub ↗</a>
+</div>
+</main>
+</body>
+</html>

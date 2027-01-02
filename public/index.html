@@ -1082,11 +1082,7 @@ p { margin: 0; }
 }
 
 
-/* ────────────────────────────────────────
-   Additions for v2: projects with link cards,
-   research/competitions timeline, edu coursework,
-   sidebar meta, contact arrow span.
-   ──────────────────────────────────────── */
+/* ──────────── Project link cards, timelines, coursework, sidebar meta ──────────── */
 
 .muted { color: var(--ink-soft); }
 
@@ -1118,7 +1114,7 @@ p { margin: 0; }
   max-width: 60ch;
 }
 
-/* Project cards now anchors with meta + stack + arrow */
+/* Project cards: link with meta, stack, arrow */
 .proj-card {
   display: block;
   text-decoration: none;
@@ -1221,7 +1217,7 @@ p { margin: 0; }
   .comp-metrics { gap: 1.2rem; }
 }
 
-/* Contact link arrow (span instead of ::after) */
+/* Contact link arrow */
 .contact-link {
   gap: 0.6em;
 }
@@ -1231,7 +1227,7 @@ p { margin: 0; }
 }
 .contact-link:hover .arr { transform: translateX(4px); }
 
-/* Home masthead (v3) */
+/* Home masthead */
 .home{max-width:1400px;margin:0 auto;padding:calc(var(--space-unit)*3.2) calc(var(--space-unit)*1.4) calc(var(--space-unit)*2)}
 .home-kicker{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:1.4rem}
 .home-name{font-size:clamp(3.2rem,10.5vw,8.5rem);line-height:.98;font-weight:400;letter-spacing:-.02em;margin:0}
@@ -1271,7 +1267,7 @@ p { margin: 0; }
 .door:hover .door-arr{transform:translateX(10px)}
 @media (max-width:780px){.home-grid{grid-template-columns:1fr;gap:calc(var(--space-unit)*1.6)}.home-facts{border-left:none;padding-left:0;border-top:1px solid var(--hairline-soft);padding-top:calc(var(--space-unit)*1.4)}.door-sub{display:none}}
 
-/* Professional sticky top section-nav (v3) */
+/* Professional sticky section nav */
 .prof-topnav{position:sticky;top:68px;z-index:35;display:flex;align-items:center;gap:.1rem;overflow-x:auto;scrollbar-width:none;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid var(--hairline-soft);padding:0 calc(var(--space-unit)*1.4)}
 .prof-topnav::-webkit-scrollbar{display:none}
 .pt-link{display:inline-flex;align-items:baseline;gap:.45rem;padding:.85rem .8rem;font-family:var(--font-body);font-size:.95rem;color:var(--ink-muted);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 260ms var(--ease-out),border-color 260ms var(--ease-out)}
@@ -1353,6 +1349,20 @@ html[lang="zh-Hant"] body{line-height:1.95;letter-spacing:.035em}
 .course-photo svg{position:absolute;inset:0;width:100%;height:100%}
 .course-photo .ph-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
 .course-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.course-gallery{margin:1.4rem 0 2rem}
+.cg-frame{position:relative;aspect-ratio:3/2;max-height:520px;width:100%;border:1px solid var(--hairline);overflow:hidden;background:#171717}
+.cg-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 320ms var(--ease-out),visibility 0s linear 320ms}
+.cg-slide.on{opacity:1;visibility:visible;transition:opacity 320ms var(--ease-out)}
+.cg-slide img,.cg-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cg-slide video{object-fit:contain;background:#171717}
+.cg-nav{position:absolute;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;border:1.5px solid var(--paper);background:rgba(23,23,23,.45);color:var(--paper);font-size:1.4rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:2}
+.cg-nav.prev{left:.6rem}.cg-nav.next{right:.6rem}
+.cg-nav:hover{background:var(--accent);border-color:var(--accent)}
+.cg-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.6rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.cg-dots{display:flex;gap:.45rem}
+.cg-dots button{width:.55rem;height:.55rem;padding:0;border:1px solid var(--ink-soft);background:transparent;cursor:pointer}
+.cg-dots button.on{background:var(--accent);border-color:var(--accent)}
+@media (max-width:640px){.cg-frame{aspect-ratio:4/5;max-height:none}.cg-nav{width:2rem;height:2rem;font-size:1.2rem}}
 .course-groups{display:flex;flex-direction:column;gap:calc(var(--space-unit)*1.3)}
 .edu-item.clickable{cursor:pointer;padding:.6rem;margin:-.6rem;transition:background 300ms var(--ease-out)}
 .edu-item.clickable:hover{background:var(--paper-2)}
@@ -1457,7 +1467,7 @@ window.SITE_DATA = {
       time: { zh: "2024.09 - 2025.09", en: "Sep 2024 - Sep 2025" },
       desc: {
         zh: "研究以 ML 做 synthesis 與 floorplanning 最佳化的方法，著重 EDA 流程中的限制式最佳化與時序感知目標。",
-        en: "Explored ML-driven optimization for synthesis and floorplanning, focusing on constrained optimization and timing-aware objectives in EDA flows."
+        en: "Explored ML-driven optimization for synthesis and floorplanning, mainly constrained optimization and timing-aware objectives in EDA flows."
       },
       tags: ["EDA", "ML for Synthesis", "Floorplanning", "Timing"]
     }
@@ -1484,12 +1494,12 @@ window.SITE_DATA = {
 
   competitions: [
     {
-      title: "ICCAD 2025 CAD Contest Problem C: Incremental Placement Optimization (NVIDIA)",
+      title: "ICCAD 2025 CAD Contest Problem C: Incremental Placement Optimization Beyond Detailed Placement (NVIDIA)",
       time: { zh: "2025.01 - 2025.10", en: "Jan 2025 - Oct 2025" },
       award: { zh: "全球第 8 名", en: "Ranked 8th worldwide" },
       desc: {
-        zh: "指導教授：劉建男。規劃 7nm（ASAP7）incremental placement 流程，涵蓋 14 個 benchmark，整合 Abacus legalization、FLUTE/Elmore RC delay 模型與 OpenTimer STA（以 OpenROAD 驗證）。我負責用 agglomerative hierarchical clustering 做 high-fanout buffer insertion，搭配隊友的 dynamic programming 階段，整體流程在 aes_cipher_top 上讓 Total Negative Slack 減少 67.78%、Half-Perimeter Wirelength 減少 1.99%、功耗減少 2.0%。另外用 CUDA GPU kernel 加速每輪的 delay 重估，並把 hyperplane 層級的 dynamic programming 狀態轉移分到多個 thread 平行執行（8 個 CPU thread 最多加速 32.79%）。這套程式碼後來由實驗室研究生沿用。",
-        en: "Advisor: Prof. Chien-Nan Jimmy Liu. Planned the 7nm (ASAP7) incremental placement pipeline across 14 benchmarks, integrating Abacus legalization, FLUTE/Elmore RC delay modeling, and OpenTimer STA (verified in OpenROAD). I owned high-fanout buffer insertion via agglomerative hierarchical clustering; together with my teammates' dynamic programming stage, the combined flow cut Total Negative Slack by 67.78%, Half-Perimeter Wirelength by 1.99%, and power by 2.0% on aes_cipher_top. I also accelerated per-iteration delay re-estimation with a CUDA GPU kernel and parallelized hyperplane-level dynamic programming state transitions across threads (up to 32.79% speedup on 8 CPU threads). Graduate researchers in the lab later adopted the codebase."
+        zh: "指導教授：劉建男。題目是在 detailed placement 之後，同時做 gate sizing、buffer 插入與 cell 搬移，改善 timing 並兼顧功耗與 wirelength。我規劃 7nm（ASAP7）incremental placement 流程，涵蓋 14 個 benchmark，整合 Abacus legalization、FLUTE/Elmore RC delay 模型與 OpenTimer STA（以 OpenROAD 驗證）。我負責用 agglomerative hierarchical clustering 做 high-fanout buffer insertion，搭配隊友的 dynamic programming 階段，整體流程在 aes_cipher_top 上讓 Total Negative Slack 減少 67.78%、Half-Perimeter Wirelength 減少 1.99%、功耗減少 2.0%。另外用 CUDA GPU kernel 加速每輪的 delay 重估，並把 hyperplane 層級的 dynamic programming 狀態轉移分到多個 thread 平行執行（8 個 CPU thread 最多加速 32.79%）。這套程式碼後來由實驗室研究生沿用。",
+        en: "Advisor: Prof. Chien-Nan Jimmy Liu. The problem: after detailed placement, improve timing while keeping power and wirelength in check by sizing gates, inserting buffers and relocating cells together. Planned the 7nm (ASAP7) incremental placement pipeline across 14 benchmarks, integrating Abacus legalization, FLUTE/Elmore RC delay modeling, and OpenTimer STA (verified in OpenROAD). I owned high-fanout buffer insertion via agglomerative hierarchical clustering; together with my teammates' dynamic programming stage, the combined flow cut Total Negative Slack by 67.78%, Half-Perimeter Wirelength by 1.99%, and power by 2.0% on aes_cipher_top. I also accelerated per-iteration delay re-estimation with a CUDA GPU kernel and parallelized hyperplane-level dynamic programming state transitions across threads (up to 32.79% speedup on 8 CPU threads). Graduate researchers in the lab later adopted the codebase."
       },
       metrics: [
         { label: "TNS", value: "+67.78%" },
@@ -1502,7 +1512,7 @@ window.SITE_DATA = {
       time: { zh: "2025.09 - 2025.11", en: "Sep 2025 - Nov 2025" },
       desc: {
         zh: "在 UIUC 交換期間參加的國際金融衍生性商品競賽。和跨國隊友在 CME 模擬交易平台上設計並執行交易策略，用資料分析輔助下單判斷。",
-        en: "An international derivatives competition I joined during my UIUC exchange. With an international team, I designed and ran trading strategies on CME's simulated platform and used data analysis to guide trading decisions."
+        en: "An international derivatives competition I joined during my UIUC exchange. With teammates from several countries, I designed and ran trading strategies on CME's simulated platform and used data analysis to guide trading decisions."
       },
       tags: ["Trading", "Microstructure", "Data Analysis"]
     }
@@ -1529,7 +1539,9 @@ window.SITE_DATA = {
         zh: "經過 7 個版本迭代，實作 FlashAttention 式的 CUDA attention kernel，在 40 種 shape 上相對 naive 版本達到 2.65× 幾何平均加速；另外建立考量準確率的 Llama-3.2-1B 推論 benchmark。",
         en: "Built FlashAttention-style CUDA attention kernels across 7 iterations, reaching a 2.65× geomean speedup over naive across 40 shapes, and set up accuracy-aware Llama-3.2-1B inference benchmarks."
       },
-      tags: ["CUDA", "Attention", "LLM Inference"]
+      tags: ["CUDA", "Attention", "LLM Inference"],
+      link: "https://github.com/kiwii424/LLM-Inference-Optimization",
+      demo: "demo-attention.html"
     },
     {
       title: "OpenROAD QoR Explorer",
@@ -1544,12 +1556,24 @@ window.SITE_DATA = {
       demo: "demo-openroad.html"
     },
     {
+      title: "EDA Algorithms in C++: Partitioning, Routing, ATPG",
+      time: "2025",
+      stack: "C++ · FM · A* · SAT · BDD",
+      desc: {
+        zh: "用 C++ 實作四個 EDA 演算法：ROBDD 建構、Fiduccia-Mattheyses 二分割（gain bucket、45 到 55% 平衡）、雙層 g-cell grid 上的 A* global routing，以及 SAT-based path-delay ATPG 的 robust 與 non-robust 限制式。在 85,013 個 cell 的 netlist 上，FM 不到 0.2 秒找到合法的二分割，cut 為 39。",
+        en: "Four EDA algorithms in C++: ROBDD construction, Fiduccia-Mattheyses bisection with gain buckets and 45 to 55% balance, A* global routing on a two-layer g-cell grid, and robust and non-robust constraints for SAT-based path-delay ATPG. On an 85,013-cell netlist the FM partitioner finds a legal bisection with a cut of 39 in under 0.2 s."
+      },
+      tags: ["EDA", "C++", "Partitioning", "Routing"],
+      link: "https://github.com/kiwii424/EDA-Algorithms",
+      demo: "demo-eda.html"
+    },
+    {
       title: "CUDA Acceleration of CNN Forward Convolution (ECE 408, UIUC)",
       time: "2025",
       stack: "CUDA C/C++ · GPU Profiling",
       desc: {
-        zh: "先 profile CNN 前向卷積的 kernel，找出記憶體頻寬瓶頸，再套用 kernel fusion、shared-memory tiling、pinned memory、多 stream 非同步傳輸與 Tensor Cores，執行時間減少 47.9%（從 73.85 ms 降到 38.49 ms）。",
-        en: "Profiled CNN forward convolution kernels to diagnose memory-bandwidth bottlenecks, then applied kernel fusion, shared-memory tiling, pinned memory, multi-stream async transfers, and Tensor Cores, cutting runtime by 47.9% (73.85 ms to 38.49 ms)."
+        zh: "先 profile CNN 前向卷積的 kernel，找出記憶體頻寬瓶頸，再套用 kernel fusion、shared-memory tiling、pinned memory、多 stream 非同步傳輸與 Tensor Cores，執行時間減少 47.8%（從 73.76 ms 降到 38.49 ms）。",
+        en: "Profiled CNN forward convolution kernels to diagnose memory-bandwidth bottlenecks, then applied kernel fusion, shared-memory tiling, pinned memory, multi-stream async transfers, and Tensor Cores, cutting runtime by 47.8% (73.76 ms to 38.49 ms)."
       },
       tags: ["CUDA", "Kernel Fusion", "Tiling", "Profiling"],
       link: "https://github.com/kiwii424/Applied-Parallel-Programming/tree/main/Project",
@@ -1563,15 +1587,41 @@ window.SITE_DATA = {
         zh: "用 SystemVerilog 設計 datapath，計算 I·Iᵀ、逐列的 average-threshold activation 與矩陣-向量輸出；乘法器做 pipeline，對稱的乘積矩陣只存一半。",
         en: "Designed a SystemVerilog datapath for I·Iᵀ, row-wise average-threshold activation, and matrix-vector output; pipelined the multipliers and stored only half of the symmetric product matrix."
       },
-      tags: ["RTL", "SystemVerilog", "Attention"]
+      tags: ["RTL", "SystemVerilog", "Attention"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/final_dcsformer",
+      demo: "demo-dcsformer.html"
+    },
+    {
+      title: "Area- and Timing-Tuned RTL Designs",
+      time: "2024",
+      stack: "SystemVerilog · Synthesis",
+      desc: {
+        zh: "五個用 cycle time × cycles × 面積評分的 SystemVerilog 設計，每版都記錄合成結果。Motion estimation 從 20 個 cycle 改成單一 cycle，register 放在 datapath 中間、搜尋區換成 28 格 shift buffer，分數從約 2,410 萬降到 278,013；三級 pipeline 的 MIPS 子集在每一級砍掉用不到的指令欄位，同樣 clock 下面積從 38,992 降到 30,979。",
+        en: "Five SystemVerilog designs scored on cycle time × cycles × area, with synthesis results logged for every version. Motion estimation went from 20 cycles to one, with the registers moved into the middle of the datapath and a 28-entry shift buffer, cutting the score from about 24.1 million to 278,013. A three-stage pipelined MIPS subset drops unused instruction fields at every stage, cutting area from 38,992 to 30,979 at the same clock."
+      },
+      tags: ["RTL", "SystemVerilog", "PPA", "Pipeline"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems",
+      demo: "demo-rtl.html"
+    },
+    {
+      title: "FIR Filter Accelerator on a Zynq FPGA",
+      time: "2024",
+      stack: "Vivado · PYNQ-Z2 (Zynq xc7z020) · AXI DMA · Python",
+      desc: {
+        zh: "在 PYNQ-Z2 板上用 Vivado block design 把 FIR filter 放進 programmable logic，資料經 AXI DMA 進出，由板上 ARM 核心的 Python notebook 驅動。同一組訊號，硬體濾波比 SciPy 軟體濾波快 22.9 倍。",
+        en: "A Vivado block design on a PYNQ-Z2 board that puts an FIR filter in programmable logic, with data moved by AXI DMA and driven from a Python notebook on the board's ARM core. On the same signal, the hardware filter ran 22.9x faster than SciPy."
+      },
+      tags: ["FPGA", "HW/SW Co-design", "Zynq", "AXI"],
+      link: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems/tree/main/labs/lab09_fpga_fir",
+      demo: "demo-fir.html"
     },
     {
       title: "Conditional EDM Diffusion from Scratch",
       time: "2026",
       stack: "PyTorch · EDM / Karras · CLIP · CFG · Heun Sampler",
       desc: {
-        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自己實作，沒有用任何預訓練生成權重。用多組 guidance oversample 再做 FID-aware 挑選，得到 FID 27.88 / CLIP-T 0.2800，兩項都超過最強 baseline，評測排名第 1。",
-        en: "Conditional diffusion built from scratch: the ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA are all hand-implemented, with no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, which beat the strongest baseline on both metrics and ranked 1st."
+        zh: "從零手刻 conditional diffusion：~54M 參數 UNet、EDM preconditioning、Heun sampler 與 EMA 全部自己實作，沒有用任何預訓練生成權重。用多組 guidance oversample 再做 FID-aware 挑選，得到 FID 27.88 / CLIP-T 0.2800，兩項都超過最強參考 baseline，FID 排名第 1。",
+        en: "Conditional diffusion built from scratch: the ~54M-param UNet, EDM preconditioning, Heun sampler, and EMA are all hand-implemented, with no pretrained generative weights. Multi-guidance oversampling with FID-aware selection reached FID 27.88 / CLIP-T 0.2800, which beat the strongest reference baseline on both metrics and ranked 1st on FID."
       },
       tags: ["Diffusion", "EDM", "CFG", "PyTorch"],
       link: "https://github.com/kiwii424/Generative-Artificial-Intelligence/tree/main/06-conditional-edm-image-generation",
@@ -1591,14 +1641,15 @@ window.SITE_DATA = {
     },
     {
       title: "Node Classification with GATv2",
-      time: "2025",
-      stack: "Python · PyTorch · GATv2 · GNN",
+      time: "2024",
+      stack: "Python · PyTorch Geometric · GATv2 · GIN",
       desc: {
-        zh: "建立並調校 GATv2 pipeline，用於社群圖的多類別節點分類。透過 noise injection、AMP、regularization 與 mixed-precision 訓練，accuracy 比 baseline 高 4.2 個百分點。",
-        en: "Built and tuned a GATv2 pipeline for multi-class node classification on a social graph. Noise injection, AMP, regularization, and mixed-precision training raised accuracy 4.2 points over baseline."
+        zh: "用兩層 GATv2（4 heads、hidden 64）在 3,755 個節點的圖上做 47 類節點分類，並和 GIN 比較。加入特徵雜訊、dropout、weight decay、label smoothing 與 mixed-precision 訓練，最佳 validation accuracy 0.693。",
+        en: "Two-layer GATv2 (4 heads, hidden 64) for 47-class node classification on a 3,755-node graph, compared against GIN. Feature noise, dropout, weight decay, label smoothing and mixed-precision training reached a best validation accuracy of 0.693."
       },
       tags: ["GNN", "GATv2", "PyTorch"],
-      link: "https://github.com/kiwii424/Generative-Artificial-Intelligence"
+      link: "https://github.com/kiwii424/Machine-Learning/tree/main/HW5_Node-Classification-with-GNN",
+      demo: "demo-gatv2.html"
     }
   ],
 
@@ -1634,29 +1685,30 @@ window.SITE_DATA = {
     { id: "jp-2017",  date: "2017.08.03",         flag: "🇯🇵", place: { zh: "石垣島", en: "Ishigaki" }, lat: 24.40, lng: 124.14, note: { zh: "郵輪停靠的小島。", en: "A small island, a cruise stop." } },
     { id: "kr-2018",  date: "2018.08.23",         flag: "🇰🇷", place: { zh: "韓國 · 首爾近郊", en: "Korea · around Seoul" }, lat: 37.28, lng: 127.20, note: { zh: "夏天的京畿道。", en: "Gyeonggi in summer." } },
     { id: "pt-2023",  date: "2023.08.09 – 08.18", flag: "🇵🇹", place: { zh: "葡萄牙", en: "Portugal" }, lat: 39.60, lng: -8.60, note: { zh: "從波多一路南下里斯本。", en: "Porto down to Lisbon." } },
-    { id: "kr-2023",  date: "2023.11.30 – 12.03", flag: "🇰🇷", place: { zh: "首爾", en: "Seoul" }, lat: 37.57, lng: 126.98, note: { zh: "初冬的首爾。", en: "Seoul at the edge of winter." } },
+    { id: "kr-2023",  date: "2023.11.30 – 12.03", flag: "🇰🇷", place: { zh: "首爾", en: "Seoul" }, lat: 37.57, lng: 126.98, note: { zh: "初冬的首爾。", en: "Seoul in early winter." } },
     { id: "th-2024",  date: "2024.06.24 – 06.29", flag: "🇹🇭", place: { zh: "曼谷", en: "Bangkok" }, lat: 13.75, lng: 100.52, note: { zh: "街頭、河岸與夜市。", en: "Streets, the river, night markets." } },
     { id: "sh-2024",  date: "2024.08.12 – 08.16", flag: "🇨🇳", place: { zh: "上海", en: "Shanghai" }, lat: 31.23, lng: 121.47, note: { zh: "外灘與弄堂。", en: "The Bund and the old lanes." } },
-    { id: "jp-cruise", date: "2025.01.05 – 01.08", flag: "🇯🇵", place: { zh: "沖繩 · 石垣", en: "Okinawa · Ishigaki" }, lat: 26.21, lng: 127.68, note: { zh: "海風裡第一次看見新年的日出。", en: "Watching the first sunrise of the year from the deck." } },
-    { id: "kr-solo",   date: "2025.02.10 – 02.13", flag: "🇰🇷", place: { zh: "韓國 · 獨旅", en: "Korea · Solo" }, lat: 37.56, lng: 126.97, note: { zh: "第一次一個人走在陌生語言的街上。", en: "First time walking alone through a language I don't read." } },
+    { id: "jp-cruise", date: "2025.01.05 – 01.08", flag: "🇯🇵", place: { zh: "沖繩 · 石垣", en: "Okinawa · Ishigaki" }, lat: 26.21, lng: 127.68, note: { zh: "搭郵輪去沖繩和石垣島。", en: "A cruise to Okinawa and Ishigaki." } },
+    { id: "kr-solo",   date: "2025.02.10 – 02.13", flag: "🇰🇷", place: { zh: "韓國 · 獨旅", en: "Korea · Solo" }, lat: 37.56, lng: 126.97, note: { zh: "一個人去韓國。", en: "Korea on my own." } },
     { id: "camping",   date: "2025.02.28 – 03.02", flag: "🇹🇼", place: { zh: "露營", en: "Camping" }, lat: 24.2,  lng: 121.3,  note: { zh: "帳篷、星星、冷到睡不著。", en: "Tent, stars, too cold to sleep." } },
-    { id: "taichung",  date: "2025.03.16 – 03.19", flag: "🇹🇼", place: { zh: "台中", en: "Taichung" }, lat: 24.15, lng: 120.67, note: { zh: "老宅咖啡與午後陽光。", en: "Old-house cafés and slow afternoons." } },
+    { id: "taichung",  date: "2025.03.16 – 03.19", flag: "🇹🇼", place: { zh: "台中", en: "Taichung" }, lat: 24.15, lng: 120.67, note: { zh: "老宅咖啡廳。", en: "Cafés in old houses." } },
     { id: "phuquoc",   date: "2025.04.01 – 04.05", flag: "🇻🇳", place: { zh: "富國島", en: "Phú Quốc" }, lat: 10.22, lng: 103.96, note: { zh: "海水比想像中藍。", en: "The sea bluer than expected." } },
-    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市，每一餐都是散文。", en: "A city of street food; every meal reads like an essay." } },
+    { id: "tainan",    date: "2025.04.27 – 05.02", flag: "🇹🇼", place: { zh: "台南", en: "Tainan" }, lat: 22.99, lng: 120.21, note: { zh: "小吃的城市。", en: "A city of street food." } },
     { id: "hk",        date: "2025.06.21 – 06.25", flag: "🇭🇰", place: { zh: "香港 · 澳門", en: "Hong Kong · Macau" }, lat: 22.32, lng: 114.17, note: { zh: "叮叮車、維多利亞港與大三巴。", en: "Trams, the harbor, and the Ruins of St. Paul's." } },
-    { id: "vn",        date: "2025.07.15 – 07.19", flag: "🇻🇳", place: { zh: "峴港", en: "Da Nang" }, lat: 16.05, lng: 108.21, note: { zh: "濾掛咖啡與摩托車的洪流。", en: "Drip coffee and rivers of scooters." } },
-    { id: "chicago",   date: "2025.08.13",         flag: "🇺🇸", place: { zh: "芝加哥", en: "Chicago" }, lat: 41.88, lng: -87.63, note: { zh: "降落在交換之地的第一天。", en: "Day one of the exchange." } },
-    { id: "niagara",   date: "2025.08.29 – 09.01", flag: "🇨🇦", place: { zh: "尼加拉瀑布", en: "Niagara Falls" }, lat: 43.09, lng: -79.07, note: { zh: "水聲蓋過一整天的疲累。", en: "The roar drowned out a whole day's tiredness." } },
-    { id: "sf",        date: "2025.09.19 – 09.22", flag: "🇺🇸", place: { zh: "舊金山", en: "San Francisco" }, lat: 37.77, lng: -122.42, note: { zh: "霧、橋、上坡路。", en: "Fog, bridge, uphill." } },
+    { id: "vn",        date: "2025.07.15 – 07.19", flag: "🇻🇳", place: { zh: "峴港", en: "Da Nang" }, lat: 16.05, lng: 108.21, note: { zh: "越南咖啡和滿街的機車。", en: "Vietnamese coffee and streets full of scooters." } },
+    { id: "chicago",   date: "2025.08.13",         flag: "🇺🇸", place: { zh: "芝加哥", en: "Chicago" }, lat: 41.88, lng: -87.63, note: { zh: "交換第一天，落地芝加哥。", en: "Landed in Chicago on day one of the exchange." } },
+    { id: "niagara",   date: "2025.08.29 – 09.01", flag: "🇨🇦", place: { zh: "尼加拉瀑布", en: "Niagara Falls" }, lat: 43.09, lng: -79.07, note: { zh: "從加拿大這一側看瀑布。", en: "The falls from the Canadian side." } },
+    { id: "sf",        date: "2025.09.19 – 09.22", flag: "🇺🇸", place: { zh: "舊金山", en: "San Francisco" }, lat: 37.77, lng: -122.42, note: { zh: "霧、金門大橋和很陡的上坡。", en: "Fog, the Golden Gate Bridge, and steep hills." } },
     { id: "austin",    date: "2025.10.17 – 10.20", flag: "🇺🇸", place: { zh: "奧斯丁", en: "Austin" }, lat: 30.27, lng: -97.74, note: { zh: "德州烤肉與現場音樂。", en: "Texas BBQ and live music." } },
     { id: "lv",        date: "2025.10.24 – 10.27", flag: "🇺🇸", place: { zh: "拉斯維加斯", en: "Las Vegas" }, lat: 36.17, lng: -115.14, note: { zh: "沙漠之間的霓虹。", en: "Neon in the middle of the desert." } },
-    { id: "miami",     date: "2025.11.21 – 11.24", flag: "🇺🇸", place: { zh: "邁阿密", en: "Miami" }, lat: 25.76, lng: -80.19, note: { zh: "海、南灘、夕陽。", en: "Sea, South Beach, golden hour." } },
+    { id: "miami",     date: "2025.11.21 – 11.24", flag: "🇺🇸", place: { zh: "邁阿密", en: "Miami" }, lat: 25.76, lng: -80.19, note: { zh: "南灘的海和夕陽。", en: "The beach and sunsets at South Beach." } },
     { id: "orlando",   date: "2025.11.24 – 11.28", flag: "🇺🇸", place: { zh: "奧蘭多", en: "Orlando" }, lat: 28.42, lng: -81.45, note: { zh: "主題樂園的幾天。", en: "A few days of theme parks." } },
-    { id: "nyc",       date: "2025.12.27 – 2026.01.02", flag: "🇺🇸", place: { zh: "紐約", en: "New York" }, lat: 40.71, lng: -74.00, note: { zh: "跨年在時代廣場的冷風裡。", en: "New Year's Eve in the Times Square wind." } },
+    { id: "nyc",       date: "2025.12.27 – 2026.01.02", flag: "🇺🇸", place: { zh: "紐約", en: "New York" }, lat: 40.71, lng: -74.00, note: { zh: "在時代廣場跨年，風很冷。", en: "New Year's Eve in Times Square, in a cold wind." } },
     { id: "dc",        date: "2026.01.02 – 01.04", flag: "🇺🇸", place: { zh: "華盛頓特區", en: "Washington, D.C." }, lat: 38.90, lng: -77.03, note: { zh: "博物館與國家廣場。", en: "Museums and the National Mall." } },
     { id: "nola",      date: "2026.01.07 – 01.14", flag: "🇺🇸", place: { zh: "紐奧良", en: "New Orleans" }, lat: 29.95, lng: -90.07, note: { zh: "爵士樂、法式街區、熱熱的甜甜圈。", en: "Jazz, the French Quarter, hot beignets." } },
     { id: "kr-2026",  date: "2026.06.14 – 06.19", flag: "🇰🇷", place: { zh: "首爾 · 釜山", en: "Seoul & Busan" }, lat: 36.40, lng: 128.00, note: { zh: "從首爾一路搭到釜山。", en: "Seoul down to Busan by rail." } },
-    { id: "tr-2026",  date: "2026.09", flag: "🇹🇷", place: { zh: "土耳其", en: "Turkey" }, lat: 39.00, lng: 35.00, note: { zh: "熱氣球、喚拜聲、橫跨兩洲的風。", en: "Balloons, the call to prayer, wind across two continents." } }
+    { id: "tr-2026",  date: "2026.09", flag: "🇹🇷", place: { zh: "土耳其", en: "Turkey" }, lat: 39.00, lng: 35.00, note: { zh: "熱氣球、喚拜聲，還有橫跨兩洲的城市。", en: "Hot-air balloons, the call to prayer, and a city on two continents." } },
+    { id: "gz-2026",  date: "2026.12", flag: "🇨🇳", place: { zh: "廣州", en: "Guangzhou" }, lat: 23.13, lng: 113.26, note: { zh: "滑雪，然後一路吃美食。", en: "Skiing, then eating my way through the city." } }
   ],
 
   others: [
@@ -1669,13 +1721,19 @@ window.SITE_DATA = {
   coursework: {
     nycu: {
       eyebrow: { zh: "修課紀錄", en: "Coursework" },
-      title: { zh: "陽明交大 · 電機工程", en: "NYCU · Electrical Engineering" },
-      photo: "uploads/grad-nycu.jpg",
-      photoLabel: { zh: "畢業照", en: "Graduation photo" },
+      title: { zh: "陽明交大 · 電機工程", en: "NYCU · Electronics and Electrical Engineering" },
+      photoLabel: { zh: "畢業照", en: "Graduation photos" },
+      photos: [
+        { src: "uploads/grad-nycu-1.jpg", alt: { zh: "電機學院畢業典禮背板前", en: "At the College of ECE 2026 commencement backdrop" } },
+        { src: "uploads/grad-nycu-2.jpg", alt: { zh: "畢業典禮台上", en: "On stage at commencement" } },
+        { src: "uploads/grad-nycu-3.jpg", pos: "25% 40%", alt: { zh: "校園裡拿著花束", en: "On campus with flowers" } },
+        { src: "uploads/grad-nycu-4.jpg", fit: "contain", alt: { zh: "典禮會場的氣球拱門前", en: "By the balloon arch at the ceremony" } },
+        { video: "uploads/grad-nycu.mp4", poster: "uploads/grad-nycu-video.jpg", alt: { zh: "上台撥穗影片", en: "Video of crossing the stage" } },
+      ],
       groups: [
-        { label: { zh: "AI 與機器學習", en: "AI & Machine Learning" }, items: [{ zh: "生成式人工智慧", en: "Generative Artificial Intelligence", url: "https://github.com/kiwii424/Generative-Artificial-Intelligence" }, { zh: "機器學習概論與實作", en: "Introduction to Machine Learning and Practice", url: "https://github.com/kiwii424/Rockfall-Riot_HCI-AR-Game" }, { zh: "人工智慧導論", en: "Introduction to Artificial Intelligence" }, { zh: "AI 無線通訊系統實驗", en: "AI Lab for Wireless Communication" }] },
-        { label: { zh: "晶片與 EDA", en: "Chips & EDA" }, items: [{ zh: "電子設計自動化演算法與實作", en: "Electronic Design Automation Algorithms and Implementation", url: "https://github.com/kiwii424/113-Spring_EDA" }, { zh: "超大型積體電路設計導論", en: "Introduction to VLSI Design" }, { zh: "數位電路與系統", en: "Digital Circuits and Systems" }, { zh: "邏輯設計", en: "Logic Design" }] },
-        { label: { zh: "程式與演算法", en: "Programming & Algorithms" }, items: [{ zh: "演算法導論", en: "Introduction to Algorithms" }, { zh: "資料結構", en: "Data Structure" }, { zh: "物件導向程式設計", en: "Object-Oriented Programming" }, { zh: "Go 程式設計", en: "Go Programming", url: "https://github.com/kiwii424/113-Autumn_Go-Programming" }, { zh: "密碼工程", en: "Cryptography Engineering", url: "https://github.com/kiwii424/113-Spring_Cryptography" }, { zh: "計算機概論與程式設計", en: "Introduction to Computers and Programming" }] },
+        { label: { zh: "AI 與機器學習", en: "AI & Machine Learning" }, items: [{ zh: "生成式人工智慧", en: "Generative Artificial Intelligence", url: "https://github.com/kiwii424/Generative-Artificial-Intelligence" }, { zh: "機器學習概論與實作", en: "Introduction to Machine Learning and Practice", url: "https://github.com/kiwii424/Rockfall-Riot-AR-Game" }, { zh: "人工智慧導論", en: "Introduction to Artificial Intelligence", url: "https://github.com/kiwii424/Machine-Learning" }, { zh: "AI 無線通訊系統實驗", en: "AI Lab for Wireless Communication" }] },
+        { label: { zh: "晶片與 EDA", en: "Chips & EDA" }, items: [{ zh: "電子設計自動化演算法與實作", en: "Electronic Design Automation Algorithms and Implementation", url: "https://github.com/kiwii424/EDA-Algorithms" }, { zh: "超大型積體電路設計導論", en: "Introduction to VLSI Design" }, { zh: "數位電路與系統", en: "Digital Circuits and Systems", url: "https://github.com/kiwii424/RTL-Designs-Digital-Circuits-and-Systems" }, { zh: "邏輯設計", en: "Logic Design" }] },
+        { label: { zh: "程式與演算法", en: "Programming & Algorithms" }, items: [{ zh: "演算法導論", en: "Introduction to Algorithms" }, { zh: "資料結構", en: "Data Structure" }, { zh: "物件導向程式設計", en: "Object-Oriented Programming" }, { zh: "Go 程式設計", en: "Go Programming", url: "https://github.com/kiwii424/Go-Programming" }, { zh: "密碼工程", en: "Cryptography Engineering", url: "https://github.com/kiwii424/Applied-Cryptography" }, { zh: "計算機概論與程式設計", en: "Introduction to Computers and Programming" }] },
         { label: { zh: "電機基礎", en: "EE Fundamentals" }, items: [{ zh: "電子學(一)(二)", en: "Electronics (I) / (II)" }, { zh: "電子實驗(一)(二)", en: "Electronics Lab. (I) / (II)" }, { zh: "電路學", en: "Circuit Theory" }, { zh: "訊號與系統", en: "Signals and Systems" }, { zh: "電磁學", en: "Electromagnetics" }, { zh: "電力工程導論", en: "Introduction to Electrical Power Engineering" }] },
         { label: { zh: "數學與物理", en: "Math & Physics" }, items: [{ zh: "微積分甲(一)(二)", en: "Calculus A (I) / (II)" }, { zh: "線性代數", en: "Linear Algebra" }, { zh: "機率", en: "Probability" }, { zh: "統計學", en: "Statistics" }, { zh: "離散數學", en: "Discrete Mathematics" }, { zh: "微分方程", en: "Differential Equation" }, { zh: "物理(一)(二)榮譽班", en: "Physics (I) / (II)" }] },
         { label: { zh: "商管與跨域", en: "Business & Beyond" }, items: [{ zh: "財務管理", en: "Financial Management" }, { zh: "經濟學(一)(二)", en: "Economics (I) / (II)" }, { zh: "高科技公司個案研究", en: "Case Studies in High Tech Companies" }, { zh: "國際政治經濟學", en: "International Political Economy" }, { zh: "數位經濟與反托拉斯法", en: "Digital Economy and Antitrust Law" }, { zh: "經營講座", en: "Lectures on Business" }] }
@@ -1684,8 +1742,6 @@ window.SITE_DATA = {
     uiuc: {
       eyebrow: { zh: "交換修課", en: "Exchange Coursework" },
       title: { zh: "UIUC · 電機工程交換", en: "UIUC · EE Exchange" },
-      photo: "uploads/grad-uiuc.jpg",
-      photoLabel: { zh: "交換回憶", en: "Exchange memories" },
       groups: [
         { label: { zh: "平行運算", en: "Parallel Computing" }, items: [{ zh: "應用平行程式設計 (CUDA)", en: "Applied Parallel Programming (CUDA)", url: "https://github.com/kiwii424/Applied-Parallel-Programming" }] },
         { label: { zh: "金融科技與交易", en: "FinTech & Trading" }, items: [{ zh: "演算法市場微結構", en: "Algorithmic Mkt Microstructure" }, { zh: "高頻交易技術", en: "High Frequency Trading Tech" }] },
@@ -2114,7 +2170,7 @@ function Professional({ lang, setView }) {
           <FadeIn>
             <h2><span className="num">09</span> {t(d.ui.section_labels.contact, lang)}</h2>
             <p className="about-body" style={{ marginBottom: "1.6rem" }}>
-              {lang === "zh" ? "想聊研究、合作或旅行，都歡迎來信。" : "I'm happy to talk about research, collaboration, or travel."}
+              {lang === "zh" ? "歡迎來聊聊你在想什麼。" : "Tell me what you're thinking about."}
             </p>
             <div className="contact-list">
               {d.profile.socials.map((s, i) => (
@@ -2296,7 +2352,7 @@ function Footprint({ lang, mapStyle }) {
             {lang === "zh" ? <>走過的<em>每一個</em>地方</> : <>Every <em>place</em> I've been</>}
           </h1>
           <p className="foot-subtitle">
-            {lang === "zh" ? "一段段短暫的停留，一張張還沒洗出來的照片。" : "Brief stops, and photos still waiting to be developed."}
+            {lang === "zh" ? "每個停下來的回憶。" : "Memories from every stop."}
           </p>
         </div>
         <div className="foot-counts">
@@ -2389,6 +2445,39 @@ const FONT_PAIRS = [
   { id: "serif-classic", label: "雜誌 Serif" },
 ];
 
+function CourseGallery({ items, label, lang }) {
+  const [i, setI] = useState(0);
+  const touch = useRef(null);
+  const vids = useRef({});
+  const n = items.length;
+  const go = (k) => {
+    Object.values(vids.current).forEach((v) => v && v.pause());
+    setI((k + n) % n);
+  };
+  const it = items[i];
+  return (
+    <div className="course-gallery" aria-roledescription="carousel" aria-label={label}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); }}>
+      <div className="cg-frame">
+        {items.map((m, k) => (
+          <div key={k} className={"cg-slide" + (k === i ? " on" : "")} aria-hidden={k !== i}>
+            {m.video
+              ? <video ref={(el) => { vids.current[k] = el; }} src={m.video} poster={m.poster} controls playsInline preload="none" aria-label={t(m.alt, lang)} />
+              : <img src={m.src} alt={t(m.alt, lang)} loading={k === 0 ? "eager" : "lazy"} style={m.fit === "contain" ? { objectFit: "contain" } : m.pos ? { objectPosition: m.pos } : null} />}
+          </div>
+        ))}
+        <button className="cg-nav prev" onClick={() => go(i - 1)} aria-label={lang === "zh" ? "上一張" : "Previous"}>‹</button>
+        <button className="cg-nav next" onClick={() => go(i + 1)} aria-label={lang === "zh" ? "下一張" : "Next"}>›</button>
+      </div>
+      <div className="cg-bar">
+        <span className="cg-count">{label} · {i + 1} / {n}</span>
+        <span className="cg-dots">{items.map((m, k) => <button key={k} className={k === i ? "on" : ""} onClick={() => go(k)} aria-label={(k + 1) + " / " + n} />)}</span>
+      </div>
+    </div>
+  );
+}
+
 function Coursework({ lang, school, setView }) {
   const d = window.SITE_DATA;
   const c = d.coursework[school];
@@ -2398,11 +2487,12 @@ function Coursework({ lang, school, setView }) {
       <FadeIn>
         <div className="hero-eyebrow">{t(c.eyebrow, lang)}</div>
         <h1 className="foot-title">{t(c.title, lang)}</h1>
+        {c.photos ? <CourseGallery items={c.photos} label={t(c.photoLabel, lang)} lang={lang} /> : c.photo ? (
         <div className="course-photo">
           <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="currentColor" opacity="0.04"/><line x1="0" y1="0" x2="300" y2="200" stroke="currentColor" strokeWidth="0.6" opacity="0.35"/><line x1="300" y1="0" x2="0" y2="200" stroke="currentColor" strokeWidth="0.6" opacity="0.35"/></svg>
           <span className="ph-label">{t(c.photoLabel, lang)}</span>
           <img src={c.photo} alt="" onError={(e) => { e.target.style.display = "none"; }} />
-        </div>
+        </div>) : null}
       </FadeIn>
       <div className="course-groups">
         {c.groups.map((g, i) => (
